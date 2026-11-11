@@ -1,5 +1,7 @@
 var builder = WebApplication.CreateBuilder(args);
 
+const string PoliticaFrontend = "PoliticaFrontend";
+
 // Servicios: todo lo que se registra va antes de builder.Build()
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
@@ -11,6 +13,14 @@ builder.Services.AddSingleton<GestiAula.Application.Common.Interfaces.IDbConnect
     new GestiAula.Infrastructure.Persistence.MySqlConnectionFactory(
         builder.Configuration.GetConnectionString("GestiAula")
             ?? throw new InvalidOperationException("Falta la cadena de conexión GestiAula.")));
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(PoliticaFrontend, policy =>
+        policy.WithOrigins("http://localhost:4200")
+              .AllowAnyHeader()
+              .AllowAnyMethod());
+});
 
 var app = builder.Build();
 
@@ -24,6 +34,8 @@ if (!app.Environment.IsDevelopment())
 {
     app.UseHttpsRedirection();
 }
+
+app.UseCors(PoliticaFrontend);
 
 app.UseAuthorization();
 
