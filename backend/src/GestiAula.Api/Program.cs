@@ -1,22 +1,29 @@
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
+// Servicios: todo lo que se registra va antes de builder.Build()
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-var app = builder.Build();
 builder.Services.AddMediatR(cfg =>
     cfg.RegisterServicesFromAssembly(GestiAula.Application.AssemblyReference.Assembly));
 
-// Configure the HTTP request pipeline.
+builder.Services.AddSingleton<GestiAula.Application.Common.Interfaces.IDbConnectionFactory>(
+    new GestiAula.Infrastructure.Persistence.MySqlConnectionFactory(
+        builder.Configuration.GetConnectionString("GestiAula")
+            ?? throw new InvalidOperationException("Falta la cadena de conexión GestiAula.")));
+
+var app = builder.Build();
+
+// Pipeline HTTP
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseAuthorization();
 
