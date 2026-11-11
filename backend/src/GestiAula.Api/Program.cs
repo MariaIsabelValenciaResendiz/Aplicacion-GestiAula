@@ -13,7 +13,9 @@ builder.Services.AddSingleton<GestiAula.Application.Common.Interfaces.IDbConnect
     new GestiAula.Infrastructure.Persistence.MySqlConnectionFactory(
         builder.Configuration.GetConnectionString("GestiAula")
             ?? throw new InvalidOperationException("Falta la cadena de conexión GestiAula.")));
-
+builder.Services.AddSingleton<GestiAula.Application.Common.Interfaces.IPasswordHasher,
+    GestiAula.Infrastructure.Services.BCryptPasswordHasher>();
+    
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(PoliticaFrontend, policy =>
