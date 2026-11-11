@@ -7,6 +7,8 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+builder.Services.AddMediatR(cfg =>
+    cfg.RegisterServicesFromAssembly(GestiAula.Application.AssemblyReference.Assembly));
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
