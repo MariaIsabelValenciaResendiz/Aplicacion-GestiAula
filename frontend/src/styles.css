@@ -1,1 +1,27 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --color-fondo: #9fc7aa;
+  --color-primario: #128f8b;
+  --color-titulo: #07439b;
+  --color-texto-campo: #b3b3b3;
+  --color-tarjeta: #ffffff;
+  --fuente-base: Arial, Helvetica, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-base);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--fuente-base);
+  border-radius: 0;
+}
