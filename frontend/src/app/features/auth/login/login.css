@@ -1,0 +1,93 @@
+.pantalla {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--color-fondo);
+}
+
+.tarjeta {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 32px;
+  background: var(--color-tarjeta);
+  text-align: center;
+}
+
+.logo {
+  margin: 0 0 8px;
+  font-size: 32px;
+  color: var(--color-primario);
+}
+
+.bienvenido {
+  margin: 0 0 28px;
+  font-size: 24px;
+  color: var(--color-titulo);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px;
+  border: 1px solid var(--color-texto-campo);
+}
+
+input::placeholder {
+  color: var(--color-texto-campo);
+}
+
+.campo-contrasena {
+  position: relative;
+}
+
+.campo-contrasena input {
+  padding-right: 48px;
+}
+
+.ojo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--color-texto-campo);
+  cursor: pointer;
+}
+
+.boton {
+  padding: 12px;
+  font-size: 16px;
+  color: #ffffff;
+  background: var(--color-primario);
+  border: 0;
+  cursor: pointer;
+}
+
+.boton:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.mensaje {
+  margin: 0;
+  font-size: 14px;
+  text-align: left;
+}
+
+.error {
+  color: var(--color-error);
+}
+
+.exito {
+  color: var(--color-primario);
+}
