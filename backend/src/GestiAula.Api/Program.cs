@@ -15,6 +15,11 @@ builder.Services.AddSingleton<GestiAula.Application.Common.Interfaces.IDbConnect
             ?? throw new InvalidOperationException("Falta la cadena de conexión GestiAula.")));
 builder.Services.AddSingleton<GestiAula.Application.Common.Interfaces.IPasswordHasher,
     GestiAula.Infrastructure.Services.BCryptPasswordHasher>();
+
+       builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAlumnoRepository,
+       GestiAula.Infrastructure.Repositories.AlumnoRepository>();
+   builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IGrupoRepository,
+       GestiAula.Infrastructure.Repositories.GrupoRepository>();
     
 builder.Services.AddCors(options =>
 {
