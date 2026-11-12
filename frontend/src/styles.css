@@ -5,6 +5,7 @@
   --color-texto-campo: #b3b3b3;
   --color-tarjeta: #ffffff;
   --fuente-base: Arial, Helvetica, sans-serif;
+    --color-error: #b00020;
 }
 
 *,

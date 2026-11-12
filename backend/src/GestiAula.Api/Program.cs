@@ -3,7 +3,12 @@ var builder = WebApplication.CreateBuilder(args);
 const string PoliticaFrontend = "PoliticaFrontend";
 
 // Servicios: todo lo que se registra va antes de builder.Build()
-builder.Services.AddControllers();
+
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+        options.JsonSerializerOptions.Converters.Add(
+            new System.Text.Json.Serialization.JsonStringEnumConverter()));
+
 builder.Services.AddOpenApi();
 
 builder.Services.AddMediatR(cfg =>
@@ -15,6 +20,9 @@ builder.Services.AddSingleton<GestiAula.Application.Common.Interfaces.IDbConnect
             ?? throw new InvalidOperationException("Falta la cadena de conexión GestiAula.")));
 builder.Services.AddSingleton<GestiAula.Application.Common.Interfaces.IPasswordHasher,
     GestiAula.Infrastructure.Services.BCryptPasswordHasher>();
+
+    builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAuthRepository,
+    GestiAula.Infrastructure.Repositories.AuthRepository>();
     
 builder.Services.AddCors(options =>
 {
