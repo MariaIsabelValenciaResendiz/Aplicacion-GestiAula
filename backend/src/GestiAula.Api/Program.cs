@@ -23,7 +23,13 @@ builder.Services.AddSingleton<GestiAula.Application.Common.Interfaces.IPasswordH
 
     builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAuthRepository,
     GestiAula.Infrastructure.Repositories.AuthRepository>();
-    
+
+// Registrar alumno + tutor
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAlumnoRepository,
+    GestiAula.Infrastructure.Repositories.AlumnoRepository>();
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IGrupoRepository,
+    GestiAula.Infrastructure.Repositories.GrupoRepository>();
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(PoliticaFrontend, policy =>
