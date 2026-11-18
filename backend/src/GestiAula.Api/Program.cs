@@ -39,6 +39,10 @@ builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAlumnoReposi
 builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IGrupoRepository,
     GestiAula.Infrastructure.Repositories.GrupoRepository>();
 
+    builder.Services.AddInfrastructure(
+    builder.Configuration.GetConnectionString("GestiAula")
+        ?? throw new InvalidOperationException("Falta la cadena de conexión GestiAula."));
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(PoliticaFrontend, policy =>
