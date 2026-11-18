@@ -1,0 +1,55 @@
+/* Menú del Profesor: tarjetas blancas de esquinas rectas sobre el fondo verde */
+.menu { position: relative; min-height: 480px; padding: 20px 90px; }
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(3, 185px);
+  justify-content: space-between;
+  row-gap: 90px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.tarjeta {
+  width: 185px;
+  height: 185px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  background: var(--color-tarjeta);
+  border: 0;
+  border-radius: 0;
+  box-shadow: 3px 5px 8px rgba(0, 0, 0, 0.35);
+  color: #000;
+  font: inherit;
+  font-size: 1.05rem;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.tarjeta:hover, .tarjeta:focus-visible { transform: translateY(-3px); }
+.tarjeta img { height: 100px; max-width: 125px; width: auto; object-fit: contain; margin-top: auto; }
+
+.flecha {
+  position: absolute;
+  top: 40%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.flecha img { width: 64px; height: 64px; display: block; }
+.flecha.der { right: 0; }
+.flecha.izq { left: 0; }
+
+@media (max-width: 800px) {
+  .menu { padding: 16px 0 90px; }
+  .rejilla { grid-template-columns: repeat(2, 1fr); justify-items: center; row-gap: 24px; }
+  .flecha { top: auto; bottom: 8px; }
+  .flecha.der { right: 12px; }
+  .flecha.izq { left: 12px; }
+}
