@@ -62,6 +62,8 @@ if (!app.Environment.IsDevelopment())
 
 app.UseCors(PoliticaFrontend);
 
+app.UseMiddleware<GestiAula.Api.Middleware.ManejadorExcepcionesMiddleware>();
+
 app.UseAuthorization();
 
 app.MapControllers();
