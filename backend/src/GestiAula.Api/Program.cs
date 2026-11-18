@@ -12,7 +12,16 @@ builder.Services.AddControllers()
 builder.Services.AddOpenApi();
 
 builder.Services.AddMediatR(cfg =>
-    cfg.RegisterServicesFromAssembly(GestiAula.Application.AssemblyReference.Assembly));
+{
+    cfg.RegisterServicesFromAssembly(GestiAula.Application.AssemblyReference.Assembly);
+    cfg.AddOpenBehavior(typeof(GestiAula.Application.Common.Behaviors.ValidationBehavior<,>));
+});
+
+foreach (var validador in FluentValidation.AssemblyScanner.FindValidatorsInAssembly(
+    GestiAula.Application.AssemblyReference.Assembly))
+{
+    builder.Services.AddScoped(validador.InterfaceType, validador.ValidatorType);
+}
 
 builder.Services.AddSingleton<GestiAula.Application.Common.Interfaces.IDbConnectionFactory>(
     new GestiAula.Infrastructure.Persistence.MySqlConnectionFactory(
@@ -52,6 +61,8 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseCors(PoliticaFrontend);
+
+app.UseMiddleware<GestiAula.Api.Middleware.ManejadorExcepcionesMiddleware>();
 
 app.UseAuthorization();
 
