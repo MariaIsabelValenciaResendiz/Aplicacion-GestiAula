@@ -1,62 +1,72 @@
-using Dapper;
 using GestiAula.Application.Common.Interfaces;
 using GestiAula.Application.Common.Models;
+using GestiAula.Domain.Entities;
 using GestiAula.Domain.Enums;
+using GestiAula.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 namespace GestiAula.Infrastructure.Repositories;
 
+/// <summary>
+/// Implementación (con Entity Framework) del contrato IAuthRepository.
+/// Antes usaba Dapper sobre las tablas viejas; ahora lee las tablas del modelo EF
+/// (Directores, Profesores y Alumnos + CuentasTutor). Solo busca la cuenta;
+/// la contraseña se compara con el hash en el Handler del login.
+/// </summary>
 public class AuthRepository : IAuthRepository
 {
-    private readonly IDbConnectionFactory _connectionFactory;
+    private readonly GestiAulaDbContext _db;
 
-    public AuthRepository(IDbConnectionFactory connectionFactory)
+    // El DbContext lo entrega .NET (inyección de dependencias).
+    public AuthRepository(GestiAulaDbContext db)
     {
-        _connectionFactory = connectionFactory;
+        _db = db;
     }
 
     public async Task<CuentaAcceso?> BuscarCuentaPorUsuarioAsync(string usuario)
     {
-        using var connection = _connectionFactory.CreateConnection();
-
-        var director = await connection.QuerySingleOrDefaultAsync<CuentaAcceso>(
-            """
-            SELECT idDir AS Id, nombre AS Nombre, `contraseña` AS HashContrasena
-            FROM director
-            WHERE nomusu = @usuario
-            """,
-            new { usuario });
+        // 1) ¿Es un director?
+        var director = await _db.Set<Director>()
+            .AsNoTracking()
+            .Where(d => d.NombreUsuario == usuario)
+            .Select(d => new CuentaAcceso
+            {
+                Id = d.Id,
+                Nombre = d.Nombre,
+                HashContrasena = d.HashContrasena,
+                Rol = RolUsuario.Director
+            })
+            .FirstOrDefaultAsync();
         if (director is not null)
-        {
-            director.Rol = RolUsuario.Director;
             return director;
-        }
 
-        var profesor = await connection.QuerySingleOrDefaultAsync<CuentaAcceso>(
-            """
-            SELECT idProfe AS Id, Nombre AS Nombre, `Contraseña` AS HashContrasena
-            FROM profesor
-            WHERE Nomusu = @usuario
-            """,
-            new { usuario });
+        // 2) ¿Es un profesor?
+        var profesor = await _db.Set<Profesor>()
+            .AsNoTracking()
+            .Where(p => p.NombreUsuario == usuario)
+            .Select(p => new CuentaAcceso
+            {
+                Id = p.Id,
+                Nombre = p.Nombre,
+                HashContrasena = p.HashContrasena,
+                Rol = RolUsuario.Profesor
+            })
+            .FirstOrDefaultAsync();
         if (profesor is not null)
-        {
-            profesor.Rol = RolUsuario.Profesor;
             return profesor;
-        }
 
-        var tutor = await connection.QuerySingleOrDefaultAsync<CuentaAcceso>(
-            """
-            SELECT a.idAlumno AS Id, a.nombre AS Nombre, ct.`contraseña` AS HashContrasena
-            FROM cuenta_tutor ct
-            INNER JOIN alumno a ON a.idAlumno = ct.idAlumno5
-            WHERE a.expediente = @usuario
-            """,
-            new { usuario });
-        if (tutor is not null)
-        {
-            tutor.Rol = RolUsuario.Tutor;
-        }
-
-        return tutor;
+        // 3) ¿Es un tutor? Entra con el expediente del alumno.
+        return await (
+            from ct in _db.Set<CuentaTutor>().AsNoTracking()
+            join a in _db.Set<Alumno>().AsNoTracking() on ct.IdAlumno equals a.IdAlumno
+            where a.Expediente == usuario
+            select new CuentaAcceso
+            {
+                Id = a.IdAlumno,
+                Nombre = a.Nombre,
+                HashContrasena = ct.PasswordHash,
+                Rol = RolUsuario.Tutor
+            })
+            .FirstOrDefaultAsync();
     }
 }

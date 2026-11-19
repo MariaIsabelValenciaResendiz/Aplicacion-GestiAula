@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -11,6 +12,7 @@ import { AuthService } from '../services/auth.service';
 })
 export class Login {
   private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
 
   protected usuario = '';
   protected contrasena = '';
@@ -37,8 +39,13 @@ export class Login {
       .iniciarSesion({ usuario: this.usuario.trim(), contrasena: this.contrasena })
       .subscribe({
         next: (respuesta) => {
+
           this.cargando.set(false);
           this.mensajeExito.set(`Sesión iniciada: ${respuesta.nombre} (${respuesta.rol}).`);
+          // El profesor entra a su módulo; los demás roles aún no tienen pantallas.
+if (String(respuesta.rol).toLowerCase() === 'profesor') {
+  this.router.navigate(['/profesor']);
+}
         },
         error: (error: HttpErrorResponse) => {
           this.cargando.set(false);
