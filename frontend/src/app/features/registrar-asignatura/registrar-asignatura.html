@@ -1,0 +1,91 @@
+<!-- View: solo pinta lo que prepara el ViewModel (registrar-asignatura.ts) -->
+<div class="pantalla">
+
+  <!-- Tarjeta izquierda: formulario -->
+  <form class="tarjeta formulario" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+    <h1>Registrar asignatura</h1>
+
+    <label class="campo">
+      <span>Grupo</span>
+      <select formControlName="idGrupo">
+        <option [ngValue]="0" disabled>Selecciona un grupo</option>
+        @for (g of grupos(); track g.idGrupo) {
+          <option [ngValue]="g.idGrupo">{{ etiquetaGrupo(g) }}</option>
+        }
+      </select>
+      @if (mensaje('idGrupo'); as m) { <small class="err">{{ m }}</small> }
+    </label>
+
+    <label class="campo">
+      <span>Nombre de la materia</span>
+      <input formControlName="nombre" placeholder="Ej. Matemáticas" maxlength="40" />
+      @if (mensaje('nombre'); as m) { <small class="err">{{ m }}</small> }
+    </label>
+
+    <label class="campo">
+      <span>Porcentaje de Actividades</span>
+      <input type="number" formControlName="pctActividades" placeholder="Ej. 50" min="0" max="100" />
+      @if (mensaje('pctActividades'); as m) { <small class="err">{{ m }}</small> }
+    </label>
+
+    <label class="campo">
+      <span>Porcentaje de Exámenes</span>
+      <input type="number" formControlName="pctExamenes" placeholder="Ej. 30" min="0" max="100" />
+      @if (mensaje('pctExamenes'); as m) { <small class="err">{{ m }}</small> }
+    </label>
+
+    <label class="campo">
+      <span>Porcentaje de Asistencia</span>
+      <input type="number" formControlName="pctAsistencia" placeholder="Ej. 20" min="0" max="100" />
+      @if (mensaje('pctAsistencia'); as m) { <small class="err">{{ m }}</small> }
+    </label>
+
+    <!-- Avisa cuánto suman los porcentajes (deben dar 100) -->
+        <!-- Avisa cuánto suman los porcentajes (deben dar 100) -->
+    <p class="suma" [class.suma-ok]="suma() === 100">Suma: {{ suma() }} / 100</p>
+
+    @if (aviso(); as a) {
+      <p class="aviso" [class.aviso-error]="avisoEsError()">{{ a }}</p>
+    }
+
+    <div class="botones">
+      <button type="button" class="btn cancelar" (click)="cancelar()">Cancelar</button>
+      <button type="button" class="btn limpiar" (click)="limpiar()">Limpiar</button>
+      <button type="submit" class="btn guardar" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando…' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+
+  <!-- Tarjeta derecha: asignaturas del grupo elegido -->
+  <section class="tarjeta lista">
+    <h1>Asignaturas registradas</h1>
+
+    @if (!form.controls.idGrupo.value) {
+      <p class="vacio">Selecciona un grupo para ver sus asignaturas.</p>
+    } @else {
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Materia</th>
+            <th>% Actividades</th>
+            <th>% Exámenes</th>
+            <th>% Asistencias</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (a of asignaturas(); track a.idAsig) {
+            <tr>
+              <td>{{ a.nombre }}</td>
+              <td>{{ a.pctActividades }}</td>
+              <td>{{ a.pctExamenes }}</td>
+              <td>{{ a.pctAsistencia }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="4" class="vacio">Este grupo aún no tiene asignaturas.</td></tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</div>

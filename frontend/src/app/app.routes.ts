@@ -1,9 +1,11 @@
 import { Routes } from '@angular/router';
 import { Login } from './features/auth/login/login';
 import { RegistrarAlumno } from './features/registrar-alumno/registrar-alumno';
+import { RegistrarAsignatura } from './features/registrar-asignatura/registrar-asignatura';
 import { ProfesorLayout } from './features/profesor/layout/profesor-layout';
 import { MenuProfesor } from './features/profesor/menu-profesor/menu-profesor';
 import { EnConstruccion } from './features/profesor/en-construccion/en-construccion';
+import { RegistroTrabajo } from './features/registro-trabajo/registro-trabajo';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -16,10 +18,10 @@ export const routes: Routes = [
     children: [
       { path: '', component: MenuProfesor },
       { path: 'registrar-alumno', component: RegistrarAlumno },
+      { path: 'asignaturas', component: RegistrarAsignatura },
       // Pantallas provisionales: cada bloque posterior reemplaza la suya.
-      { path: 'asignaturas', component: EnConstruccion },
-      { path: 'actividades', component: EnConstruccion },
-      { path: 'examenes', component: EnConstruccion },
+      { path: 'actividades', component: RegistroTrabajo, data: { tipo: 'Actividad' } },
+      { path: 'examenes', component: RegistroTrabajo, data: { tipo: 'Examen' } },
       { path: 'calificaciones', component: EnConstruccion },
       { path: 'lista-grupal', component: EnConstruccion },
     ],
