@@ -1,50 +1,42 @@
-using Dapper;
 using GestiAula.Application.Common.Interfaces;
 using GestiAula.Application.Features.ListarGruposDelProfesor;
+using GestiAula.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 namespace GestiAula.Infrastructure.Repositories;
 
 /// <summary>
-/// Implementación (con Dapper y MySQL) del contrato IGrupoRepository.
+/// Implementación (con Entity Framework) del contrato IGrupoRepository.
+/// Antes usaba Dapper con SQL escrito a mano; ahora EF arma las consultas con parámetros.
 /// </summary>
 public class GrupoRepository : IGrupoRepository
 {
-    private readonly IDbConnectionFactory _connectionFactory;
+    private readonly GestiAulaDbContext _db;
 
-    // La fábrica de conexiones la entrega .NET (inyección de dependencias).
-    public GrupoRepository(IDbConnectionFactory connectionFactory)
+    // El DbContext lo entrega .NET (inyección de dependencias).
+    public GrupoRepository(GestiAulaDbContext db)
     {
-        _connectionFactory = connectionFactory;
+        _db = db;
     }
 
-    public async Task<bool> PerteneceAProfesorAsync(int idGrupo, int idProfesor, CancellationToken ct)
-    {
-        // idProfe1 es la columna de grupo que guarda a su profesor.
-        const string sql = "SELECT COUNT(1) FROM grupo WHERE idGrupo = @idGrupo AND idProfe1 = @idProfesor";
-
-        using var connection = _connectionFactory.CreateConnection();
-        connection.Open();
-
-        var total = await connection.ExecuteScalarAsync<int>(
-            new CommandDefinition(sql, new { idGrupo, idProfesor }, cancellationToken: ct));
-
-        return total > 0;
-    }
+    public Task<bool> PerteneceAProfesorAsync(int idGrupo, int idProfesor, CancellationToken ct) =>
+        // ProfesorId es la columna de Grupo que guarda a su profesor.
+        _db.Grupos.AnyAsync(g => g.Id == idGrupo && g.ProfesorId == idProfesor, ct);
 
     public async Task<IReadOnlyList<GrupoDto>> ListarPorProfesorAsync(int idProfesor, CancellationToken ct)
     {
-        // Los alias (AS IdGrupo...) hacen que cada columna llene la propiedad del DTO.
-        const string sql = @"SELECT idGrupo AS IdGrupo, grado AS Grado, nombre AS Nombre
-                             FROM grupo
-                             WHERE idProfe1 = @idProfesor
-                             ORDER BY grado, nombre";
-
-        using var connection = _connectionFactory.CreateConnection();
-        connection.Open();
-
-        var grupos = await connection.QueryAsync<GrupoDto>(
-            new CommandDefinition(sql, new { idProfesor }, cancellationToken: ct));
-
-        return grupos.ToList();
+        // AsNoTracking: solo lectura, es más rápido. Select arma directamente el DTO.
+        return await _db.Grupos
+            .AsNoTracking()
+            .Where(g => g.ProfesorId == idProfesor)
+            .OrderBy(g => g.Grado)
+            .ThenBy(g => g.Nombre)
+            .Select(g => new GrupoDto
+            {
+                IdGrupo = g.Id,
+                Grado = g.Grado,
+                Nombre = g.Nombre
+            })
+            .ToListAsync(ct);
     }
 }
