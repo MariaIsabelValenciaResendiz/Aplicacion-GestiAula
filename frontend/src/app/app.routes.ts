@@ -9,6 +9,7 @@ import { RegistroTrabajo } from './features/registro-trabajo/registro-trabajo';
 import { PaseLista } from './features/pase-lista/pase-lista';
 import { Calificaciones } from './features/calificaciones/calificaciones';
 import { MenuDirector } from './features/director/menu-director/menu-director';
+import { VistaTutor } from './features/vista-tutor/vista-tutor';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -33,6 +34,9 @@ export const routes: Routes = [
 
   // Menú del Director (protegido por rol).
   { path: 'director', component: MenuDirector, canActivate: [rolGuard('Director')] },
+
+  // Vista del Tutor (solo lectura). Solo entra quien inició sesión como Tutor.
+  { path: 'tutor', component: VistaTutor, canActivate: [rolGuard('Tutor')] },
 
   // Cualquier otra ruta regresa al login (debe ir al final).
   { path: '**', redirectTo: 'login' },

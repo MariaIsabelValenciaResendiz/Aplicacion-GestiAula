@@ -56,6 +56,10 @@ builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAlumnoReposi
 builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IGrupoRepository,
     GestiAula.Infrastructure.Repositories.GrupoRepository>();
 
+// Vista del tutor
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.ITutorRepository,
+    GestiAula.Infrastructure.Repositories.TutorRepository>();
+
 // Módulo del Profesor
 builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAsignaturaRepository,
     GestiAula.Infrastructure.Repositories.AsignaturaRepository>();
@@ -102,6 +106,9 @@ builder.Services.AddCors(options =>
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IUsuarioActual, GestiAula.Api.Services.UsuarioActual>();
 
 var app = builder.Build();
 
