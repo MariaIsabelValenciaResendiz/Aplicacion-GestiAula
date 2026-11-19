@@ -1,4 +1,4 @@
-export type RolUsuario = 'Director' | 'Profesor' | 'Tutor';
+import { RolUsuario } from '../../../core/models/usuario-sesion.model';
 
 export interface LoginResponse {
   id: number;
