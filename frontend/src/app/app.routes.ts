@@ -6,6 +6,8 @@ import { ProfesorLayout } from './features/profesor/layout/profesor-layout';
 import { MenuProfesor } from './features/profesor/menu-profesor/menu-profesor';
 import { EnConstruccion } from './features/profesor/en-construccion/en-construccion';
 import { RegistroTrabajo } from './features/registro-trabajo/registro-trabajo';
+import { PaseLista } from './features/pase-lista/pase-lista';
+
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -23,7 +25,7 @@ export const routes: Routes = [
       { path: 'actividades', component: RegistroTrabajo, data: { tipo: 'Actividad' } },
       { path: 'examenes', component: RegistroTrabajo, data: { tipo: 'Examen' } },
       { path: 'calificaciones', component: EnConstruccion },
-      { path: 'lista-grupal', component: EnConstruccion },
+     { path: 'lista-grupal', component: PaseLista },
     ],
   },
 ];

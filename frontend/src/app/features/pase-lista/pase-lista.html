@@ -1,0 +1,89 @@
+<!-- View: solo pinta lo que prepara el ViewModel (pase-lista.ts) -->
+<div class="pantalla">
+
+  <!-- Tarjeta izquierda: fecha y grupo -->
+  <form class="tarjeta formulario" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+    <h1>Pase de lista</h1>
+
+    <label class="campo">
+      <span>Fecha</span>
+      <input type="date" formControlName="fecha" [max]="hoy" />
+    </label>
+
+    <label class="campo">
+      <span>Grupo</span>
+      <select formControlName="idGrupo">
+        <option [ngValue]="0" disabled>Selecciona un grupo</option>
+        @for (g of grupos(); track g.idGrupo) {
+          <option [ngValue]="g.idGrupo">{{ etiquetaGrupo(g) }}</option>
+        }
+      </select>
+    </label>
+
+    @if (aviso(); as a) {
+      <p class="aviso" [class.aviso-error]="avisoEsError()">{{ a }}</p>
+    }
+
+    <div class="botones">
+      <button type="submit" class="btn guardar" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando…' : 'Guardar asistencia' }}
+      </button>
+      <button type="button" class="btn limpiar" (click)="limpiar()">Limpiar</button>
+      <button type="button" class="btn cancelar" (click)="cancelar()">Cancelar</button>
+    </div>
+  </form>
+
+  <!-- Tarjeta derecha: lista del grupo -->
+  <section class="tarjeta lista">
+    <h2>Pase de lista</h2>
+
+    @if (!form.controls.idGrupo.value) {
+      <p class="vacio">Selecciona un grupo para ver a sus alumnos.</p>
+    } @else {
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>No. lista</th>
+            <th class="izq">Nombre del alumno</th>
+            <th>Presente</th>
+            <th>Falta</th>
+            <th>Retardo</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (a of alumnos(); track a.idAlumno; let i = $index) {
+            <tr>
+              <td>{{ a.numeroLista }}</td>
+              <td class="izq">{{ a.apellido1 }}, {{ a.nombre }}</td>
+              <td>
+                <input type="radio" class="r-presente" [name]="'alumno-' + a.idAlumno"
+                       [checked]="estados()[i] === 'Presente'" (change)="marcar(i, 'Presente')"
+                       aria-label="Presente" />
+              </td>
+              <td>
+                <input type="radio" class="r-falta" [name]="'alumno-' + a.idAlumno"
+                       [checked]="estados()[i] === 'Falta'" (change)="marcar(i, 'Falta')"
+                       aria-label="Falta" />
+              </td>
+              <td>
+                <input type="radio" class="r-retardo" [name]="'alumno-' + a.idAlumno"
+                       [checked]="estados()[i] === 'Retardo'" (change)="marcar(i, 'Retardo')"
+                       aria-label="Retardo" />
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="vacio">Este grupo aún no tiene alumnos.</td></tr>
+          }
+        </tbody>
+      </table>
+
+      <!-- Contadores -->
+      <div class="resumen">
+        <div class="dato presentes"><span>Presentes</span><strong>{{ presentes() }}</strong></div>
+        <div class="dato faltas"><span>Faltas</span><strong>{{ faltas() }}</strong></div>
+        <div class="dato retardos"><span>Retardos</span><strong>{{ retardos() }}</strong></div>
+        <div class="dato total"><span>Total de alumnos</span><strong>{{ total() }}</strong></div>
+      </div>
+    }
+  </section>
+</div>
