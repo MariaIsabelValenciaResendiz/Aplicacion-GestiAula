@@ -53,6 +53,15 @@ public class ManejadorExcepcionesMiddleware
                 };
                 break;
 
+            case NoEncontradoException:
+                problema = new ProblemDetails
+                {
+                    Status = StatusCodes.Status404NotFound,
+                    Title = "No encontrado",
+                    Detail = excepcion.Message
+                };
+                break;
+
             default:
                 _logger.LogError(excepcion, "Error no controlado en la API.");
                 problema = new ProblemDetails
