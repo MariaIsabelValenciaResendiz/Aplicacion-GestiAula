@@ -1,11 +1,11 @@
 import { Routes } from '@angular/router';
+import { rolGuard } from './core/guards/rol.guard';
 import { Login } from './features/auth/login/login';
-import { RegistrarAlumno } from './features/registrar-alumno/registrar-alumno';
+import { MenuDirector } from './features/director/menu-director/menu-director';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: 'login', component: Login },
-
-  // Pantalla Registrar alumno + tutor. La ruta debe coincidir con la opción del menú del Profesor.
-  { path: 'profesor/registrar-alumno', component: RegistrarAlumno },
+  { path: 'director', component: MenuDirector, canActivate: [rolGuard('Director')] },
+  { path: '**', redirectTo: 'login' },
 ];

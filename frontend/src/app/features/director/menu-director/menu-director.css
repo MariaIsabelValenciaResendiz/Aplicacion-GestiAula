@@ -1,0 +1,115 @@
+.pagina {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-fondo);
+}
+
+.franja {
+  height: 36px;
+  background: var(--color-primario);
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 32px;
+  border-bottom: 6px solid var(--color-primario);
+}
+
+.marca {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  margin: 0;
+  font-size: 34px;
+  color: var(--color-titulo);
+}
+
+.logo span {
+  color: var(--color-primario);
+}
+
+.lema {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-titulo);
+}
+
+.datos {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-weight: bold;
+}
+
+.dato {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icono-dato {
+  width: 36px;
+  height: 36px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  color: var(--color-texto-campo);
+}
+
+.opciones {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 24px;
+  justify-items: center;
+  align-content: start;
+  padding: 48px 64px;
+}
+
+.tarjeta {
+  width: 150px;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px;
+  border: 0;
+  background: var(--color-tarjeta);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+  font-size: 14px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.tarjeta:hover {
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45);
+}
+
+.icono {
+  width: 56px;
+  height: 56px;
+}
+
+@media (max-width: 720px) {
+  .encabezado {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .opciones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 32px 16px;
+  }
+}
