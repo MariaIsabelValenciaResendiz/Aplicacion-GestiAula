@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { SesionService } from '../../../core/services/sesion.service';
 
 /** Una opción del menú: texto visible, nombre del icono (public/img) y ruta destino. */
 interface OpcionMenu {
@@ -25,6 +26,7 @@ interface OpcionMenu {
 })
 export class MenuProfesor {
   private readonly router = inject(Router);
+  private readonly sesion = inject(SesionService);
 
   /** Pantallas del módulo, en el orden en que se dibujan (de izquierda a derecha, de arriba abajo). */
   protected readonly opciones: OpcionMenu[] = [
@@ -36,8 +38,11 @@ export class MenuProfesor {
     { texto: 'Lista grupal', icono: 'lista-grupal', ruta: '/profesor/lista-grupal' }
   ];
 
-  /** Cierra la sesión: por ahora solo vuelve a la pantalla de login. */
+  
+
+    /** Cierra la sesión (borra al usuario guardado) y vuelve a la pantalla de login. */
   protected cerrarSesion(): void {
+    this.sesion.cerrar();
     this.router.navigate(['/login']);
   }
 }
