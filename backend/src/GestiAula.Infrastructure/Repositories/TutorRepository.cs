@@ -20,31 +20,48 @@ public class TutorRepository : ITutorRepository
 
     public async Task<AlumnoDelTutorDto?> ObtenerAlumnoAsync(int idAlumno, CancellationToken ct)
     {
-        return await (
-            from alumno in _contexto.Alumnos.AsNoTracking()
-            join grupo in _contexto.Grupos.AsNoTracking()
-                on alumno.IdGrupo equals grupo.Id
-            join tutor in _contexto.Tutores.AsNoTracking()
-                on alumno.IdTutor equals tutor.IdTutor
-            where alumno.IdAlumno == idAlumno
-            select new AlumnoDelTutorDto
+        // 1. El alumno, su grupo y el profesor del grupo (que puede no existir).
+        var alumno = await (
+            from a in _contexto.Alumnos.AsNoTracking()
+            join g in _contexto.Grupos.AsNoTracking()
+                on a.IdGrupo equals g.Id
+            where a.IdAlumno == idAlumno
+            select new
             {
-                IdAlumno = alumno.IdAlumno,
-                Expediente = alumno.Expediente,
-                Nombre = alumno.Nombre,
-                Apellido1 = alumno.Apellido1,
-                Apellido2 = alumno.Apellido2,
-                Curp = alumno.Curp,
-                FechaNacimiento = alumno.FechaNacimiento,
-                Direccion = alumno.Direccion,
-                Grupo = grupo.Nombre,
-                Grado = grupo.Grado,
-                TutorNombre = tutor.Nombre,
-                TutorApellido1 = tutor.Apellido1,
-                TutorApellido2 = tutor.Apellido2,
-                TutorTelefono1 = tutor.Telefono1,
-                TutorTelefono2 = tutor.Telefono2
+                a.Nombre,
+                a.Apellido1,
+                a.Apellido2,
+                a.IdGrupo,
+                g.Grado,
+                Grupo = g.Nombre,
+                Profesor = g.Profesor == null
+                    ? null
+                    : g.Profesor.Nombre + " " + g.Profesor.ApellidoPaterno + " " + g.Profesor.ApellidoMaterno
             })
             .FirstOrDefaultAsync(ct);
+
+        if (alumno is null)
+            return null;
+
+        // 2. Número de lista: posición del alumno en el orden alfabético del grupo.
+        var idsDelGrupo = await _contexto.Alumnos
+            .AsNoTracking()
+            .Where(x => x.IdGrupo == alumno.IdGrupo)
+            .OrderBy(x => x.Apellido1)
+            .ThenBy(x => x.Apellido2)
+            .ThenBy(x => x.Nombre)
+            .Select(x => x.IdAlumno)
+            .ToListAsync(ct);
+
+        return new AlumnoDelTutorDto
+        {
+            Nombre = alumno.Nombre,
+            Apellido1 = alumno.Apellido1,
+            Apellido2 = alumno.Apellido2,
+            NumeroLista = idsDelGrupo.IndexOf(idAlumno) + 1,
+            Grado = alumno.Grado,
+            Grupo = alumno.Grupo,
+            Profesor = alumno.Profesor
+        };
     }
 }

@@ -1,28 +1,23 @@
 namespace GestiAula.Application.Features.ConsultarAlumnoDelTutor;
 
 /// <summary>
-/// Lo que ve el tutor: datos de su hijo, su grupo y sus propios datos de contacto.
+/// Lo que ve el tutor en la barra superior de su pantalla: su hijo, el grupo y el profesor.
 /// Nunca incluye contraseñas ni hashes.
 /// </summary>
 public class AlumnoDelTutorDto
 {
-    public int IdAlumno { get; set; }
-    public string Expediente { get; set; } = string.Empty;
     public string Nombre { get; set; } = string.Empty;
     public string Apellido1 { get; set; } = string.Empty;
     public string Apellido2 { get; set; } = string.Empty;
-    public string Curp { get; set; } = string.Empty;
-    public DateTime FechaNacimiento { get; set; }
-    public string Direccion { get; set; } = string.Empty;
 
-    // Datos del grupo del alumno.
-    public string Grupo { get; set; } = string.Empty;
+    // Posición del alumno en la lista del grupo (orden alfabético).
+    // No se guarda en la base: se calcula cada vez.
+    public int NumeroLista { get; set; }
+
+    // Grado y grupo por separado (por ejemplo "5" y "A"); la pantalla los muestra como "5° A".
     public string Grado { get; set; } = string.Empty;
+    public string Grupo { get; set; } = string.Empty;
 
-    // Datos del tutor.
-    public string TutorNombre { get; set; } = string.Empty;
-    public string TutorApellido1 { get; set; } = string.Empty;
-    public string TutorApellido2 { get; set; } = string.Empty;
-    public string TutorTelefono1 { get; set; } = string.Empty;
-    public string? TutorTelefono2 { get; set; }
+    // Nombre completo del profesor del grupo. Es null si el grupo aún no tiene profesor.
+    public string? Profesor { get; set; }
 }
