@@ -25,6 +25,8 @@ public class TutorRepository : ITutorRepository
             from a in _contexto.Alumnos.AsNoTracking()
             join g in _contexto.Grupos.AsNoTracking()
                 on a.IdGrupo equals g.Id
+            join t in _contexto.Tutores.AsNoTracking()
+                on a.IdTutor equals t.IdTutor
             where a.IdAlumno == idAlumno
             select new
             {
@@ -32,6 +34,7 @@ public class TutorRepository : ITutorRepository
                 a.Apellido1,
                 a.Apellido2,
                 a.IdGrupo,
+                Tutor = t.Nombre + " " + t.Apellido1 + " " + t.Apellido2,
                 g.Grado,
                 Grupo = g.Nombre,
                 Profesor = g.Profesor == null
@@ -61,7 +64,8 @@ public class TutorRepository : ITutorRepository
             NumeroLista = idsDelGrupo.IndexOf(idAlumno) + 1,
             Grado = alumno.Grado,
             Grupo = alumno.Grupo,
-            Profesor = alumno.Profesor
+            Profesor = alumno.Profesor,
+            Tutor = alumno.Tutor
         };
     }
 }

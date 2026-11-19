@@ -20,4 +20,8 @@ public class AlumnoDelTutorDto
 
     // Nombre completo del profesor del grupo. Es null si el grupo aún no tiene profesor.
     public string? Profesor { get; set; }
+
+    // Nombre completo del tutor (responsable del alumno). Lo usa el encabezado de la pantalla,
+    // porque el nombre que llega en el login es el del alumno.
+    public string Tutor { get; set; } = string.Empty;
 }

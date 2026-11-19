@@ -16,4 +16,5 @@ export interface AlumnoDelTutor {
 
   // Nombre completo del profesor del grupo. Es null si el grupo aún no tiene profesor.
   profesor: string | null;
+  tutor: string;
 }
