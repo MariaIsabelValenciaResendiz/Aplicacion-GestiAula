@@ -43,10 +43,11 @@ builder.Services.AddSingleton<GestiAula.Application.Common.Interfaces.IDbConnect
     new GestiAula.Infrastructure.Persistence.MySqlConnectionFactory(
         builder.Configuration.GetConnectionString("GestiAula")
             ?? throw new InvalidOperationException("Falta la cadena de conexión GestiAula.")));
+
 builder.Services.AddSingleton<GestiAula.Application.Common.Interfaces.IPasswordHasher,
     GestiAula.Infrastructure.Services.BCryptPasswordHasher>();
 
-    builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAuthRepository,
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAuthRepository,
     GestiAula.Infrastructure.Repositories.AuthRepository>();
 
 // Registrar alumno + tutor
@@ -54,6 +55,18 @@ builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAlumnoReposi
     GestiAula.Infrastructure.Repositories.AlumnoRepository>();
 builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IGrupoRepository,
     GestiAula.Infrastructure.Repositories.GrupoRepository>();
+
+// Módulo del Profesor
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAsignaturaRepository,
+    GestiAula.Infrastructure.Repositories.AsignaturaRepository>();
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.ITrabajoRepository,
+    GestiAula.Infrastructure.Repositories.TrabajoRepository>();
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAsistenciaRepository,
+    GestiAula.Infrastructure.Repositories.AsistenciaRepository>();
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IMatriculaRepository,
+    GestiAula.Infrastructure.Repositories.MatriculaRepository>();
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.ICalificacionesRepository,
+    GestiAula.Infrastructure.Repositories.CalificacionesRepository>();
 
 builder.Services.AddInfrastructure(
     builder.Configuration.GetConnectionString("GestiAula")

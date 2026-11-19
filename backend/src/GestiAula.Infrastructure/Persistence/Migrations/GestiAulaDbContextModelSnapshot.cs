@@ -84,6 +84,95 @@ namespace GestiAula.Infrastructure.Persistence.Migrations
                     b.ToTable("Alumnos", (string)null);
                 });
 
+            modelBuilder.Entity("GestiAula.Domain.Entities.Asignatura", b =>
+                {
+                    b.Property<int>("IdAsignatura")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("IdAsignatura"));
+
+                    b.Property<int>("IdGrupo")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("varchar(40)");
+
+                    b.Property<int>("PorcentajeActividades")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PorcentajeAsistencia")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PorcentajeExamenes")
+                        .HasColumnType("int");
+
+                    b.HasKey("IdAsignatura");
+
+                    b.HasIndex("IdGrupo", "Nombre")
+                        .IsUnique();
+
+                    b.ToTable("Asignaturas", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Asignaturas_PorcentajesSuman100", "PorcentajeActividades + PorcentajeExamenes + PorcentajeAsistencia = 100");
+                        });
+                });
+
+            modelBuilder.Entity("GestiAula.Domain.Entities.Asistencia", b =>
+                {
+                    b.Property<int>("IdAsistencia")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("IdAsistencia"));
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("date");
+
+                    b.Property<int>("IdAlumno")
+                        .HasColumnType("int");
+
+                    b.HasKey("IdAsistencia");
+
+                    b.HasIndex("IdAlumno", "Fecha")
+                        .IsUnique();
+
+                    b.ToTable("Asistencias", (string)null);
+                });
+
+            modelBuilder.Entity("GestiAula.Domain.Entities.CalificacionFinal", b =>
+                {
+                    b.Property<int>("IdAlumno")
+                        .HasColumnType("int");
+
+                    b.Property<int>("IdAsignatura")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Periodo")
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<decimal>("Calificacion")
+                        .HasPrecision(4, 2)
+                        .HasColumnType("decimal(4,2)");
+
+                    b.HasKey("IdAlumno", "IdAsignatura", "Periodo");
+
+                    b.HasIndex("IdAsignatura");
+
+                    b.ToTable("CalificacionesFinales", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CalificacionesFinales_Calificacion", "Calificacion >= 0 AND Calificacion <= 10");
+                        });
+                });
+
             modelBuilder.Entity("GestiAula.Domain.Entities.CuentaTutor", b =>
                 {
                     b.Property<int>("IdCuentaTutor")
@@ -272,6 +361,50 @@ namespace GestiAula.Infrastructure.Persistence.Migrations
                     b.ToTable("Profesores", (string)null);
                 });
 
+            modelBuilder.Entity("GestiAula.Domain.Entities.Trabajo", b =>
+                {
+                    b.Property<int>("IdTrabajo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("IdTrabajo"));
+
+                    b.Property<decimal>("Calificacion")
+                        .HasPrecision(4, 2)
+                        .HasColumnType("decimal(4,2)");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("date");
+
+                    b.Property<int>("IdAlumno")
+                        .HasColumnType("int");
+
+                    b.Property<int>("IdAsignatura")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("varchar(40)");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.HasKey("IdTrabajo");
+
+                    b.HasIndex("IdAsignatura");
+
+                    b.HasIndex("IdAlumno", "IdAsignatura", "Tipo", "Nombre", "Fecha")
+                        .IsUnique();
+
+                    b.ToTable("Trabajos", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Trabajos_Calificacion", "Calificacion >= 0 AND Calificacion <= 10");
+                        });
+                });
+
             modelBuilder.Entity("GestiAula.Domain.Entities.Tutor", b =>
                 {
                     b.Property<int>("IdTutor")
@@ -334,6 +467,39 @@ namespace GestiAula.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("GestiAula.Domain.Entities.Asignatura", b =>
+                {
+                    b.HasOne("GestiAula.Domain.Entities.Grupo", null)
+                        .WithMany()
+                        .HasForeignKey("IdGrupo")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("GestiAula.Domain.Entities.Asistencia", b =>
+                {
+                    b.HasOne("GestiAula.Domain.Entities.Alumno", null)
+                        .WithMany()
+                        .HasForeignKey("IdAlumno")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("GestiAula.Domain.Entities.CalificacionFinal", b =>
+                {
+                    b.HasOne("GestiAula.Domain.Entities.Alumno", null)
+                        .WithMany()
+                        .HasForeignKey("IdAlumno")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GestiAula.Domain.Entities.Asignatura", null)
+                        .WithMany()
+                        .HasForeignKey("IdAsignatura")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("GestiAula.Domain.Entities.CuentaTutor", b =>
                 {
                     b.HasOne("GestiAula.Domain.Entities.Alumno", null)
@@ -369,6 +535,21 @@ namespace GestiAula.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Director");
+                });
+
+            modelBuilder.Entity("GestiAula.Domain.Entities.Trabajo", b =>
+                {
+                    b.HasOne("GestiAula.Domain.Entities.Alumno", null)
+                        .WithMany()
+                        .HasForeignKey("IdAlumno")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GestiAula.Domain.Entities.Asignatura", null)
+                        .WithMany()
+                        .HasForeignKey("IdAsignatura")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }
