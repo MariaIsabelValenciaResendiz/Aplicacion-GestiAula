@@ -1,0 +1,68 @@
+/* Colores propios de esta pantalla (los generales vienen de styles.css) */
+:host {
+  --campo: #dac6ef;
+  --verde: #60bc54;
+  --morado: #8195ef;
+  --gris: #b0b0b0;
+  --azul-aviso: #c2cdff;
+  --encabezado-tabla: #ffe9c7;
+  --borde-tabla: #ffd89b;
+  display: block;
+}
+
+.pantalla {
+  display: grid;
+  grid-template-columns: minmax(300px, 420px) 1fr;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+/* Tarjetas blancas de esquinas rectas, como pide el equipo */
+.tarjeta {
+  background: var(--color-tarjeta);
+  border-radius: 0;
+  padding: 24px 28px;
+  box-shadow: 3px 5px 8px rgba(0, 0, 0, 0.35);
+}
+
+h1 { margin: 0 0 18px; text-align: center; color: var(--color-titulo); font-size: 1.5rem; text-transform: uppercase; }
+
+.campo { display: block; margin-bottom: 12px; text-align: center; }
+.campo span { display: block; margin-bottom: 4px; }
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #555;
+  border-radius: 0;
+  background: var(--campo);
+  text-align: center;
+  font-size: 1rem;
+}
+.campo input::placeholder { color: var(--color-texto-campo); }
+.err { display: block; margin-top: 2px; color: var(--color-error); }
+
+.suma { margin: 6px 0; text-align: center; font-weight: bold; color: var(--color-error); }
+.suma-ok { color: #2a7a1f; }
+
+.aviso { margin: 8px 0; padding: 8px 10px; background: var(--azul-aviso); }
+.aviso-error { background: #fff; border-left: 4px solid var(--color-error); color: var(--color-error); }
+
+.botones { display: flex; gap: 10px; justify-content: center; margin-top: 12px; }
+.btn { padding: 10px 18px; border: 0; border-radius: 0; font-weight: bold; cursor: pointer; color: #fff; }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.guardar { background: var(--verde); }
+.limpiar { background: var(--morado); }
+.cancelar { background: var(--gris); color: #000; }
+
+/* Tabla de asignaturas */
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla th, .tabla td { border: 2px solid var(--borde-tabla); padding: 12px 8px; text-align: center; }
+.tabla th { background: var(--encabezado-tabla); font-size: 0.85rem; }
+.vacio { text-align: center; color: #555; padding: 16px; }
+
+@media (max-width: 900px) {
+  .pantalla { grid-template-columns: 1fr; }
+}

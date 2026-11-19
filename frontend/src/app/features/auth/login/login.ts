@@ -1,6 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { SesionService } from '../../../core/services/sesion.service';
+import { rutaInicioPorRol } from '../../../core/utils/ruta-inicio-por-rol';
 import { AuthService } from '../services/auth.service';
 
 @Component({
@@ -11,13 +14,14 @@ import { AuthService } from '../services/auth.service';
 })
 export class Login {
   private readonly authService = inject(AuthService);
+  private readonly sesion = inject(SesionService);
+  private readonly router = inject(Router);
 
   protected usuario = '';
   protected contrasena = '';
   protected readonly mostrarContrasena = signal(false);
   protected readonly cargando = signal(false);
   protected readonly mensajeError = signal('');
-  protected readonly mensajeExito = signal('');
 
   protected alternarContrasena(): void {
     this.mostrarContrasena.update(valor => !valor);
@@ -25,7 +29,6 @@ export class Login {
 
   protected iniciarSesion(): void {
     this.mensajeError.set('');
-    this.mensajeExito.set('');
 
     if (!this.usuario.trim() || !this.contrasena) {
       this.mensajeError.set('Escribe tu usuario y tu contraseña.');
@@ -38,7 +41,8 @@ export class Login {
       .subscribe({
         next: (respuesta) => {
           this.cargando.set(false);
-          this.mensajeExito.set(`Sesión iniciada: ${respuesta.nombre} (${respuesta.rol}).`);
+          this.sesion.iniciar(respuesta);
+          this.router.navigateByUrl(rutaInicioPorRol(respuesta.rol));
         },
         error: (error: HttpErrorResponse) => {
           this.cargando.set(false);
