@@ -1,0 +1,82 @@
+<div class="pagina">
+  <div class="franja"></div>
+
+  <header class="encabezado">
+    <div class="marca">
+      <h1 class="logo">Gesti<span>Aula</span></h1>
+      <p class="lema">Gestión académica para primaria</p>
+    </div>
+
+    <div class="datos">
+      <div class="dato">
+        <svg class="icono-dato" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+          <rect x="8" y="12" width="48" height="44" />
+          <line x1="8" y1="26" x2="56" y2="26" />
+          <line x1="20" y1="6" x2="20" y2="18" />
+          <line x1="44" y1="6" x2="44" y2="18" />
+        </svg>
+        <span>{{ fechaHoy }}</span>
+      </div>
+
+      <div class="dato">
+        <svg class="avatar" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+          <circle cx="32" cy="24" r="12" />
+          <path d="M10 58c0-13 10-20 22-20s22 7 22 20z" />
+        </svg>
+        <span>Director {{ nombreDirector() }}</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="opciones">
+    @for (opcion of opciones; track opcion.id) {
+      <button type="button" class="tarjeta" (click)="abrir(opcion)">
+        @switch (opcion.icono) {
+          @case ('grupos') {
+            <svg class="icono" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+              <circle cx="32" cy="22" r="8" />
+              <path d="M16 52v-4a12 12 0 0 1 12-12h8a12 12 0 0 1 12 12v4" />
+              <circle cx="12" cy="28" r="5" />
+              <circle cx="52" cy="28" r="5" />
+            </svg>
+          }
+          @case ('busqueda') {
+            <svg class="icono" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+              <circle cx="28" cy="28" r="16" />
+              <line x1="40" y1="40" x2="56" y2="56" />
+              <circle cx="28" cy="23" r="4" />
+              <path d="M20 38c1-5 4-7 8-7s7 2 8 7" />
+            </svg>
+          }
+          @case ('docentes') {
+            <svg class="icono" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+              <circle cx="22" cy="24" r="8" />
+              <path d="M6 54v-3a12 12 0 0 1 12-12h8a12 12 0 0 1 12 12v3" />
+              <rect x="38" y="12" width="20" height="16" />
+              <line x1="42" y1="20" x2="54" y2="20" />
+            </svg>
+          }
+          @case ('ciclo') {
+            <svg class="icono" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+              <circle cx="32" cy="32" r="22" stroke-width="7" stroke-dasharray="8.6 8.6" />
+              <circle cx="32" cy="32" r="15" />
+              <circle cx="32" cy="32" r="6" />
+            </svg>
+          }
+        }
+        <span>{{ opcion.etiqueta }}</span>
+      </button>
+    }
+
+    <button type="button" class="tarjeta" (click)="cerrarSesion()">
+      <svg class="icono" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+        <path d="M28 10H14v44h14" />
+        <line x1="28" y1="32" x2="56" y2="32" />
+        <path d="M46 22l10 10-10 10" />
+      </svg>
+      <span>Cerrar sesión</span>
+    </button>
+  </main>
+
+  <div class="franja"></div>
+</div>
