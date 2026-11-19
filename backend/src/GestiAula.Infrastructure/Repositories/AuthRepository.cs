@@ -1,62 +1,68 @@
-using Dapper;
 using GestiAula.Application.Common.Interfaces;
 using GestiAula.Application.Common.Models;
 using GestiAula.Domain.Enums;
+using GestiAula.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 namespace GestiAula.Infrastructure.Repositories;
 
 public class AuthRepository : IAuthRepository
 {
-    private readonly IDbConnectionFactory _connectionFactory;
+    private readonly GestiAulaDbContext _contexto;
 
-    public AuthRepository(IDbConnectionFactory connectionFactory)
+    public AuthRepository(GestiAulaDbContext contexto)
     {
-        _connectionFactory = connectionFactory;
+        _contexto = contexto;
     }
 
     public async Task<CuentaAcceso?> BuscarCuentaPorUsuarioAsync(string usuario)
     {
-        using var connection = _connectionFactory.CreateConnection();
+        var director = await _contexto.Directores
+            .AsNoTracking()
+            .Where(d => d.NombreUsuario == usuario)
+            .Select(d => new CuentaAcceso
+            {
+                Id = d.Id,
+                Nombre = d.Nombre,
+                HashContrasena = d.HashContrasena,
+                Rol = RolUsuario.Director
+            })
+            .FirstOrDefaultAsync();
 
-        var director = await connection.QuerySingleOrDefaultAsync<CuentaAcceso>(
-            """
-            SELECT idDir AS Id, nombre AS Nombre, `contraseña` AS HashContrasena
-            FROM director
-            WHERE nomusu = @usuario
-            """,
-            new { usuario });
         if (director is not null)
         {
-            director.Rol = RolUsuario.Director;
             return director;
         }
 
-        var profesor = await connection.QuerySingleOrDefaultAsync<CuentaAcceso>(
-            """
-            SELECT idProfe AS Id, Nombre AS Nombre, `Contraseña` AS HashContrasena
-            FROM profesor
-            WHERE Nomusu = @usuario
-            """,
-            new { usuario });
+        var profesor = await _contexto.Profesores
+            .AsNoTracking()
+            .Where(p => p.NombreUsuario == usuario)
+            .Select(p => new CuentaAcceso
+            {
+                Id = p.Id,
+                Nombre = p.Nombre,
+                HashContrasena = p.HashContrasena,
+                Rol = RolUsuario.Profesor
+            })
+            .FirstOrDefaultAsync();
+
         if (profesor is not null)
         {
-            profesor.Rol = RolUsuario.Profesor;
             return profesor;
         }
 
-        var tutor = await connection.QuerySingleOrDefaultAsync<CuentaAcceso>(
-            """
-            SELECT a.idAlumno AS Id, a.nombre AS Nombre, ct.`contraseña` AS HashContrasena
-            FROM cuenta_tutor ct
-            INNER JOIN alumno a ON a.idAlumno = ct.idAlumno5
-            WHERE a.expediente = @usuario
-            """,
-            new { usuario });
-        if (tutor is not null)
-        {
-            tutor.Rol = RolUsuario.Tutor;
-        }
-
-        return tutor;
+        return await (
+            from cuenta in _contexto.CuentasTutor.AsNoTracking()
+            join alumno in _contexto.Alumnos.AsNoTracking()
+                on cuenta.IdAlumno equals alumno.IdAlumno
+            where alumno.Expediente == usuario
+            select new CuentaAcceso
+            {
+                Id = alumno.IdAlumno,
+                Nombre = alumno.Nombre,
+                HashContrasena = cuenta.PasswordHash,
+                Rol = RolUsuario.Tutor
+            })
+            .FirstOrDefaultAsync();
     }
 }
