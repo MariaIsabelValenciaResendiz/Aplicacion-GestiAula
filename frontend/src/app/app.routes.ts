@@ -1,11 +1,39 @@
 import { Routes } from '@angular/router';
 import { rolGuard } from './core/guards/rol.guard';
 import { Login } from './features/auth/login/login';
+import { RegistrarAlumno } from './features/registrar-alumno/registrar-alumno';
+import { RegistrarAsignatura } from './features/registrar-asignatura/registrar-asignatura';
+import { ProfesorLayout } from './features/profesor/layout/profesor-layout';
+import { MenuProfesor } from './features/profesor/menu-profesor/menu-profesor';
+import { RegistroTrabajo } from './features/registro-trabajo/registro-trabajo';
+import { PaseLista } from './features/pase-lista/pase-lista';
+import { Calificaciones } from './features/calificaciones/calificaciones';
 import { MenuDirector } from './features/director/menu-director/menu-director';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: 'login', component: Login },
+
+  // Marco del Profesor (encabezado con fecha). Solo entra quien inició sesión como Profesor;
+  // cada pantalla se dibuja dentro del marco.
+  {
+    path: 'profesor',
+    component: ProfesorLayout,
+    canActivate: [rolGuard('Profesor')],
+    children: [
+      { path: '', component: MenuProfesor },
+      { path: 'registrar-alumno', component: RegistrarAlumno },
+      { path: 'asignaturas', component: RegistrarAsignatura },
+      { path: 'actividades', component: RegistroTrabajo, data: { tipo: 'Actividad' } },
+      { path: 'examenes', component: RegistroTrabajo, data: { tipo: 'Examen' } },
+      { path: 'calificaciones', component: Calificaciones },
+      { path: 'lista-grupal', component: PaseLista },
+    ],
+  },
+
+  // Menú del Director (protegido por rol).
   { path: 'director', component: MenuDirector, canActivate: [rolGuard('Director')] },
+
+  // Cualquier otra ruta regresa al login (debe ir al final).
   { path: '**', redirectTo: 'login' },
 ];

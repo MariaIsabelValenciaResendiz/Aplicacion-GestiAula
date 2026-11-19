@@ -1,0 +1,80 @@
+/* Colores propios de esta pantalla (los generales vienen de styles.css) */
+:host {
+  --campo: #dac6ef;
+  --guardar: #128f8b;
+  --limpiar: #8195ef;
+  --cancelar: #ffd0d0;
+  --azul-aviso: #c2cdff;
+  --encabezado-tabla: #07439b;
+  --ok: #2e9e4f;
+  --falta: #c62828;
+  --retardo: #ef8a17;
+  display: block;
+}
+
+.pantalla {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) 1fr;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+/* Tarjetas blancas de esquinas rectas, como pide el equipo */
+.tarjeta {
+  background: var(--color-tarjeta);
+  border-radius: 0;
+  padding: 24px;
+  box-shadow: 3px 5px 8px rgba(0, 0, 0, 0.35);
+}
+
+h1, h2 { margin: 0 0 16px; color: var(--color-titulo); font-size: 1.25rem; }
+
+.campo { display: block; margin-bottom: 12px; }
+.campo span { display: block; margin-bottom: 4px; }
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #888;
+  border-radius: 0;
+  background: var(--campo);
+  font-size: 1rem;
+}
+
+.aviso { margin: 8px 0; padding: 8px 10px; background: var(--azul-aviso); }
+.aviso-error { background: #fff; border-left: 4px solid var(--color-error); color: var(--color-error); }
+
+.botones { display: grid; gap: 10px; margin-top: 12px; }
+.btn { padding: 12px; border: 0; border-radius: 0; font-weight: bold; cursor: pointer; }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.guardar { background: var(--guardar); color: #fff; }
+.limpiar { background: var(--limpiar); color: #fff; }
+.cancelar { background: var(--cancelar); color: var(--color-error); }
+
+/* Tabla de la lista */
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla th { padding: 10px; background: var(--encabezado-tabla); color: #fff; text-align: center; }
+.tabla td { padding: 8px 10px; border-bottom: 1px solid #ddd; text-align: center; }
+.tabla .izq { text-align: left; }
+.tabla input[type='radio'] { width: 20px; height: 20px; cursor: pointer; }
+.r-presente { accent-color: var(--ok); }
+.r-falta { accent-color: var(--falta); }
+.r-retardo { accent-color: var(--retardo); }
+.vacio { text-align: center; color: #555; padding: 16px; }
+
+/* Tarjetas de totales */
+.resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+.dato { padding: 10px; border: 1px solid; text-align: center; display: grid; gap: 4px; }
+.dato span { font-size: 0.85rem; }
+.dato strong { font-size: 1.6rem; }
+.presentes { color: var(--ok); border-color: var(--ok); }
+.faltas { color: var(--falta); border-color: var(--falta); }
+.retardos { color: var(--retardo); border-color: var(--retardo); }
+.total { color: var(--color-titulo); border-color: var(--color-titulo); }
+
+@media (max-width: 900px) {
+  .pantalla { grid-template-columns: 1fr; }
+  .resumen { grid-template-columns: repeat(2, 1fr); }
+}

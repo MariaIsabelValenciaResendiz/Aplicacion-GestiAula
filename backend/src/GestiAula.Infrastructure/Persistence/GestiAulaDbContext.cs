@@ -16,6 +16,11 @@ public class GestiAulaDbContext : DbContext
     public DbSet<Grupo> Grupos => Set<Grupo>();
     public DbSet<Alumno> Alumnos => Set<Alumno>();
     public DbSet<CuentaTutor> CuentasTutor => Set<CuentaTutor>();
+     public DbSet<Asignatura> Asignaturas => Set<Asignatura>();
+       public DbSet<Asistencia> Asistencias => Set<Asistencia>();
+       public DbSet<Trabajo> Trabajos => Set<Trabajo>();
+       public DbSet<CalificacionFinal> CalificacionesFinales => Set<CalificacionFinal>();
+
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

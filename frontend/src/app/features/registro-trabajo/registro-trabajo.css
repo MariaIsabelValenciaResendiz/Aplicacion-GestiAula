@@ -1,0 +1,67 @@
+/* Colores propios de esta pantalla (los generales vienen de styles.css) */
+:host {
+  --campo: #dac6ef;
+  --guardar: #128f8b;
+  --limpiar: #8195ef;
+  --cancelar: #ffd0d0;
+  --azul-aviso: #c2cdff;
+  --encabezado-tabla: #07439b;
+  display: block;
+}
+
+.pantalla {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) 1fr;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+/* Tarjetas blancas de esquinas rectas, como pide el equipo */
+.tarjeta {
+  background: var(--color-tarjeta);
+  border-radius: 0;
+  padding: 24px 24px;
+  box-shadow: 3px 5px 8px rgba(0, 0, 0, 0.35);
+}
+
+h1, h2 { margin: 0 0 16px; color: var(--color-titulo); font-size: 1.25rem; }
+
+.campo { display: block; margin-bottom: 12px; }
+.campo span { display: block; margin-bottom: 4px; }
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #888;
+  border-radius: 0;
+  background: var(--campo);
+  font-size: 1rem;
+}
+.campo input::placeholder { color: var(--color-texto-campo); }
+.err { display: block; margin-top: 2px; color: var(--color-error); }
+
+.aviso { margin: 8px 0; padding: 8px 10px; background: var(--azul-aviso); }
+.aviso-error { background: #fff; border-left: 4px solid var(--color-error); color: var(--color-error); }
+
+.botones { display: grid; gap: 10px; margin-top: 12px; }
+.btn { padding: 12px; border: 0; border-radius: 0; font-weight: bold; cursor: pointer; }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.guardar { background: var(--guardar); color: #fff; }
+.limpiar { background: var(--limpiar); color: #fff; }
+.cancelar { background: var(--cancelar); color: var(--color-error); }
+
+/* Tabla de calificaciones */
+.materia { margin: 0 0 12px; padding: 8px 12px; background: #e7f0ff; color: var(--color-titulo); }
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla th { padding: 10px; background: var(--encabezado-tabla); color: #fff; text-align: center; }
+.tabla td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+.tabla td:last-child { text-align: center; }
+.nota { width: 110px; padding: 6px 8px; border: 1px solid #aaa; border-radius: 0; text-align: center; font-size: 1rem; }
+.nota-error { border-color: var(--color-error); background: #fff0f0; }
+.vacio { text-align: center; color: #555; padding: 16px; }
+
+@media (max-width: 900px) {
+  .pantalla { grid-template-columns: 1fr; }
+}

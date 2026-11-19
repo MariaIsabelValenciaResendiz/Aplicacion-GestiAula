@@ -1,0 +1,16 @@
+<!-- Menú principal del Profesor (View): solo pinta lo que prepara el ViewModel -->
+<section class="menu">
+  <nav class="rejilla" aria-label="Opciones del Profesor">
+    @for (o of opciones; track o.texto) {
+      <a class="tarjeta" [routerLink]="o.ruta">
+        <img [src]="'img/' + o.icono + '.png'" alt="" />
+        <span>{{ o.texto }}</span>
+      </a>
+    }
+  </nav>
+
+  <!-- Cerrar sesión es un botón: ejecuta una acción, no es una pantalla -->
+  <div class="salir">
+    <button type="button" class="btn-salir" (click)="cerrarSesion()">Cerrar sesión</button>
+  </div>
+</section>

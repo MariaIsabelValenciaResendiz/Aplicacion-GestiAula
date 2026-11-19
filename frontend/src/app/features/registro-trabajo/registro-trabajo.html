@@ -1,0 +1,91 @@
+<!-- View: solo pinta lo que prepara el ViewModel (registro-trabajo.ts) -->
+<div class="pantalla">
+
+  <!-- Tarjeta izquierda: datos del trabajo -->
+  <form class="tarjeta formulario" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+    <h1>{{ textos.titulo }}</h1>
+
+    <label class="campo">
+      <span>{{ textos.etiquetaFecha }}</span>
+      <input type="date" formControlName="fecha" />
+      @if (mensaje('fecha'); as m) { <small class="err">{{ m }}</small> }
+    </label>
+
+    <label class="campo">
+      <span>Grupo</span>
+      <select formControlName="idGrupo">
+        <option [ngValue]="0" disabled>Selecciona un grupo</option>
+        @for (g of grupos(); track g.idGrupo) {
+          <option [ngValue]="g.idGrupo">{{ etiquetaGrupo(g) }}</option>
+        }
+      </select>
+      @if (mensaje('idGrupo'); as m) { <small class="err">{{ m }}</small> }
+    </label>
+
+    <label class="campo">
+      <span>Materia</span>
+      <select formControlName="idAsignatura">
+        <option [ngValue]="0" disabled>Selecciona una materia</option>
+        @for (a of asignaturas(); track a.idAsig) {
+          <option [ngValue]="a.idAsig">{{ a.nombre }}</option>
+        }
+      </select>
+      @if (mensaje('idAsignatura'); as m) { <small class="err">{{ m }}</small> }
+    </label>
+
+    <label class="campo">
+      <span>{{ textos.etiquetaNombre }}</span>
+      <input formControlName="nombre" [placeholder]="textos.ejemploNombre" maxlength="40" />
+      @if (mensaje('nombre'); as m) { <small class="err">{{ m }}</small> }
+    </label>
+
+    @if (aviso(); as a) {
+      <p class="aviso" [class.aviso-error]="avisoEsError()">{{ a }}</p>
+    }
+
+    <div class="botones">
+      <button type="submit" class="btn guardar" [disabled]="guardando()">
+        {{ guardando() ? 'Guardando…' : textos.botonGuardar }}
+      </button>
+      <button type="button" class="btn limpiar" (click)="limpiar()">Limpiar</button>
+      <button type="button" class="btn cancelar" (click)="cancelar()">Cancelar</button>
+    </div>
+  </form>
+
+  <!-- Tarjeta derecha: calificación por alumno -->
+  <section class="tarjeta lista">
+    <h2>Calificación por alumno</h2>
+    <p class="materia">Materia: <strong>{{ nombreMateria() }}</strong></p>
+
+    @if (!form.controls.idGrupo.value) {
+      <p class="vacio">Selecciona un grupo para ver a sus alumnos.</p>
+    } @else {
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>{{ form.controls.nombre.value || 'Calificación' }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (a of alumnos(); track a.idAlumno; let i = $index) {
+            <tr>
+              <td>{{ a.nombre }} {{ a.apellido1 }}</td>
+              <td>
+                <input
+                  type="number"
+                  class="nota"
+                  [class.nota-error]="calificacionInvalida(i)"
+                  [formControl]="calificaciones.at(i)"
+                  min="0" max="10" step="0.1"
+                  placeholder="0 - 10" />
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="2" class="vacio">Este grupo aún no tiene alumnos.</td></tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</div>
