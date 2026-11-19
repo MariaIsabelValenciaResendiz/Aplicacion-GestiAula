@@ -7,6 +7,7 @@ import { MenuProfesor } from './features/profesor/menu-profesor/menu-profesor';
 import { EnConstruccion } from './features/profesor/en-construccion/en-construccion';
 import { RegistroTrabajo } from './features/registro-trabajo/registro-trabajo';
 import { PaseLista } from './features/pase-lista/pase-lista';
+import { Calificaciones } from './features/calificaciones/calificaciones';
 
 
 export const routes: Routes = [
@@ -24,7 +25,7 @@ export const routes: Routes = [
       // Pantallas provisionales: cada bloque posterior reemplaza la suya.
       { path: 'actividades', component: RegistroTrabajo, data: { tipo: 'Actividad' } },
       { path: 'examenes', component: RegistroTrabajo, data: { tipo: 'Examen' } },
-      { path: 'calificaciones', component: EnConstruccion },
+      { path: 'calificaciones', component: Calificaciones },
      { path: 'lista-grupal', component: PaseLista },
     ],
   },

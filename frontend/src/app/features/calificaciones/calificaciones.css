@@ -1,0 +1,105 @@
+/* Colores propios de esta pantalla (los generales vienen de styles.css) */
+:host {
+  --campo: #dac6ef;
+  --generar: #128f8b;
+  --regresar: #8195ef;
+  --encabezado-tabla: #07439b;
+  --prom: #e7f0ff;
+  --resumen: #c2cdff;
+  display: block;
+}
+
+.pantalla { display: grid; gap: 24px; max-width: 1200px; margin: 0 auto; }
+
+/* Tarjetas blancas de esquinas rectas, como pide el equipo */
+.tarjeta {
+  background: var(--color-tarjeta);
+  border-radius: 0;
+  padding: 24px;
+  box-shadow: 3px 5px 8px rgba(0, 0, 0, 0.35);
+}
+
+h1 { margin: 0 0 16px; color: var(--color-titulo); font-size: 1.25rem; }
+
+/* Filtros en una fila (en pantallas chicas se acomodan hacia abajo) */
+.rejilla-filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+.campo span { display: block; margin-bottom: 4px; }
+.campo select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #888;
+  border-radius: 0;
+  background: var(--campo);
+  font-size: 1rem;
+}
+.err { display: block; margin-top: 2px; color: var(--color-error); }
+
+.btn { padding: 12px 16px; border: 0; border-radius: 0; font-weight: bold; cursor: pointer; }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.generar { background: var(--generar); color: #fff; }
+.regresar { background: var(--regresar); color: #fff; }
+
+.aviso {
+  margin: 12px 0 0;
+  padding: 8px 10px;
+  background: #fff;
+  border-left: 4px solid var(--color-error);
+  color: var(--color-error);
+}
+
+/* Barra con la materia y el buscador */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 12px;
+}
+.materia { margin: 0; padding: 8px 12px; background: var(--prom); color: var(--color-titulo); }
+.pesos { color: #444; font-size: 0.9rem; }
+.buscador span { display: block; margin-bottom: 4px; }
+.buscador input {
+  padding: 10px 12px;
+  border: 1px solid #888;
+  border-radius: 0;
+  background: var(--campo);
+  font-size: 1rem;
+}
+.buscador input::placeholder { color: var(--color-texto-campo); }
+
+/* Tabla (con scroll horizontal si hay muchas actividades) */
+.tabla-scroll { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla th {
+  padding: 10px 8px;
+  background: var(--encabezado-tabla);
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+}
+.tabla td { padding: 8px; border-bottom: 1px solid #ddd; text-align: center; }
+.tabla .izq { text-align: left; }
+.tabla .prom { background: var(--prom); font-weight: bold; }
+.tabla .final { font-weight: bold; color: #1c7a36; }
+.tabla .final.reprobado { color: var(--color-error); }
+.vacio { text-align: center; color: #555; padding: 16px; }
+
+/* Tarjetas de resumen */
+.resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.dato {
+  padding: 16px;
+  background: var(--resumen);
+  border-radius: 0;
+  text-align: center;
+  box-shadow: 3px 5px 8px rgba(0, 0, 0, 0.25);
+}
+.dato span { display: block; margin-bottom: 6px; }
+.dato strong { font-size: 1.5rem; color: var(--color-titulo); }
+
+.pie { text-align: right; }

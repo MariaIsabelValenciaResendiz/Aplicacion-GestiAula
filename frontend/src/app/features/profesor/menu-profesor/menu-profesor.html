@@ -1,30 +1,16 @@
 <!-- Menú principal del Profesor (View): solo pinta lo que prepara el ViewModel -->
 <section class="menu">
-  <nav class="rejilla" [class.rejilla-pagina2]="pagina() === 1" aria-label="Opciones del Profesor">
-    @for (o of opcionesVisibles(); track o.texto) {
-      @if (esSalir(o)) {
-        <!-- Cerrar sesión es un botón: ejecuta una acción, no es una pantalla -->
-        <button class="tarjeta" type="button" (click)="cerrarSesion()">
-          <img [src]="'img/' + o.icono + '.png'" alt="" />
-          <span>{{ o.texto }}</span>
-        </button>
-      } @else {
-        <a class="tarjeta" [routerLink]="o.ruta">
-          <img [src]="'img/' + o.icono + '.png'" alt="" />
-          <span>{{ o.texto }}</span>
-        </a>
-      }
+  <nav class="rejilla" aria-label="Opciones del Profesor">
+    @for (o of opciones; track o.texto) {
+      <a class="tarjeta" [routerLink]="o.ruta">
+        <img [src]="'img/' + o.icono + '.png'" alt="" />
+        <span>{{ o.texto }}</span>
+      </a>
     }
   </nav>
 
-  <!-- Flechas para cambiar de página -->
-  @if (pagina() === 0) {
-    <button class="flecha der" type="button" aria-label="Página siguiente" (click)="siguiente()">
-      <img src="img/flecha-der.png" alt="" />
-    </button>
-  } @else {
-    <button class="flecha izq" type="button" aria-label="Página anterior" (click)="anterior()">
-      <img src="img/flecha-izq.png" alt="" />
-    </button>
-  }
+  <!-- Cerrar sesión es un botón: ejecuta una acción, no es una pantalla -->
+  <div class="salir">
+    <button type="button" class="btn-salir" (click)="cerrarSesion()">Cerrar sesión</button>
+  </div>
 </section>

@@ -48,6 +48,9 @@ builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IGrupoReposit
        builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IMatriculaRepository,
            GestiAula.Infrastructure.Repositories.MatriculaRepository>();
 
+       builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.ICalificacionesRepository,
+    GestiAula.Infrastructure.Repositories.CalificacionesRepository>();
+
 
     builder.Services.AddInfrastructure(
     builder.Configuration.GetConnectionString("GestiAula")
