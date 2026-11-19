@@ -39,6 +39,10 @@ builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAlumnoReposi
 builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IGrupoRepository,
     GestiAula.Infrastructure.Repositories.GrupoRepository>();
 
+// Vista del tutor
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.ITutorRepository,
+    GestiAula.Infrastructure.Repositories.TutorRepository>();
+
     builder.Services.AddInfrastructure(
     builder.Configuration.GetConnectionString("GestiAula")
         ?? throw new InvalidOperationException("Falta la cadena de conexión GestiAula."));
