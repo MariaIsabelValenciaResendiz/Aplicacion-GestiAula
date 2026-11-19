@@ -15,10 +15,10 @@ public class TutorController : ControllerBase
         _mediator = mediator;
     }
 
-    [HttpGet("alumno/{idAlumno:int}")]
-    public async Task<ActionResult<AlumnoDelTutorDto>> ConsultarAlumno(int idAlumno)
+    [HttpGet("alumno")]
+    public async Task<ActionResult<AlumnoDelTutorDto>> ConsultarAlumno()
     {
-        var resultado = await _mediator.Send(new ConsultarAlumnoDelTutorQuery(idAlumno));
+        var resultado = await _mediator.Send(new ConsultarAlumnoDelTutorQuery());
         return Ok(resultado);
     }
 }
