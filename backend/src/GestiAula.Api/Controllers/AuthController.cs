@@ -1,5 +1,6 @@
 using GestiAula.Application.Features.Auth.Login;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GestiAula.Api.Controllers;
@@ -15,6 +16,7 @@ public class AuthController : ControllerBase
         _mediator = mediator;
     }
 
+    [AllowAnonymous]
     [HttpPost("login")]
     public async Task<ActionResult<LoginResult>> Login([FromBody] LoginCommand command)
     {

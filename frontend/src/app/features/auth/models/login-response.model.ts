@@ -4,4 +4,5 @@ export interface LoginResponse {
   id: number;
   nombre: string;
   rol: RolUsuario;
+  token: string;
 }
