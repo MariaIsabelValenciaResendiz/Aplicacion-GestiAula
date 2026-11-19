@@ -107,9 +107,9 @@ app.UseCors(PoliticaFrontend);
 
 app.UseMiddleware<GestiAula.Api.Middleware.ManejadorExcepcionesMiddleware>();
 
-app.UseAuthorization();
-
 app.UseAuthentication();
+
+app.UseAuthorization();
 
 app.MapControllers();
 
