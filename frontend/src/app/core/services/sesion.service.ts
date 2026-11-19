@@ -10,6 +10,8 @@ export class SesionService {
   readonly usuario = this.usuarioActual.asReadonly();
   readonly haIniciadoSesion = computed(() => this.usuarioActual() !== null);
 
+    readonly token = computed(() => this.usuarioActual()?.token ?? null);
+
   iniciar(usuario: UsuarioSesion): void {
     this.usuarioActual.set(usuario);
     try {
