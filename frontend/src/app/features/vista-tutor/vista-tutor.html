@@ -1,0 +1,117 @@
+<main class="pantalla">
+  @if (cargando()) {
+    <p class="estado">Cargando información…</p>
+  } @else if (mensajeError()) {
+    <section class="tarjeta estado-error" role="alert">
+      <p>{{ mensajeError() }}</p>
+      <button type="button" class="boton" (click)="cargarAlumno()">Reintentar</button>
+    </section>
+  } @else {
+    @if (alumno(); as a) {
+      <!-- Barra superior: datos del alumno -->
+      <section class="barra-alumno">
+        <div class="dato">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="3" />
+            <circle cx="24" cy="19" r="8" fill="currentColor" />
+            <path d="M8 40c3-9 10-12 16-12s13 3 16 12" fill="currentColor" />
+          </svg>
+          <span>{{ nombreCompleto() }}</span>
+        </div>
+
+        <div class="dato">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M8 14h32M8 24h32M8 34h32" stroke="currentColor" stroke-width="4" />
+          </svg>
+          <span>Número de lista: {{ a.numeroLista }}</span>
+        </div>
+
+        <div class="dato">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="3" />
+            <circle cx="24" cy="17" r="5" fill="currentColor" />
+            <circle cx="14" cy="20" r="4" fill="currentColor" />
+            <circle cx="34" cy="20" r="4" fill="currentColor" />
+            <path d="M14 36c0-7 4-10 10-10s10 3 10 10z" fill="currentColor" />
+          </svg>
+          <span>Grupo: {{ grupoCompleto() }}</span>
+        </div>
+
+        <div class="dato">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="20" cy="14" r="7" fill="currentColor" />
+            <path d="M6 42c2-9 7-13 14-13s12 4 14 13z" fill="currentColor" />
+            <path d="M32 8h12v14H32z" fill="none" stroke="currentColor" stroke-width="3" />
+          </svg>
+          <span>{{ a.profesor ? 'Profesor ' + a.profesor : 'Profesor sin asignar' }}</span>
+        </div>
+      </section>
+
+      <!-- Tablas de consulta. Aún no hay datos: dependen de flujos que se están desarrollando. -->
+      <section class="tablas">
+        <article class="tarjeta">
+          <header>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="6" y="6" width="20" height="22" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <path d="M11 4h10v5H11z" fill="currentColor" />
+              <path d="M11 18l4 4 7-8" fill="none" stroke="currentColor" stroke-width="2.5" />
+            </svg>
+            <h2>Actividades entregadas</h2>
+          </header>
+          <table>
+            <thead>
+              <tr><th>Actividad</th><th>Fecha</th><th>Calificación</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="vacio" colspan="3">Aún no hay actividades registradas.</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="tarjeta">
+          <header>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M8 3h12l6 6v20H8z" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <path d="M12 16h10M12 22h10" stroke="currentColor" stroke-width="2.5" />
+            </svg>
+            <h2>Exámenes</h2>
+          </header>
+          <table>
+            <thead>
+              <tr><th>Examen</th><th>Fecha</th><th>Calificación</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="vacio" colspan="3">Aún no hay exámenes registrados.</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="tarjeta">
+          <header>
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="12" cy="11" r="5" fill="currentColor" />
+              <path d="M3 27c0-6 4-9 9-9s9 3 9 9z" fill="currentColor" />
+              <circle cx="23" cy="12" r="4" fill="currentColor" />
+              <path d="M22 20c5 0 8 3 8 7h-7z" fill="currentColor" />
+            </svg>
+            <h2>Asistencias</h2>
+          </header>
+          <table>
+            <thead>
+              <tr><th>Mes</th><th>Asistencias</th><th>Faltas</th><th>Retardos</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="vacio" colspan="4">Aún no hay asistencias registradas.</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+
+      <!-- Promedio general -->
+      <section class="promedio">
+        <span>Promedio:</span>
+        <strong>—</strong>
+      </section>
+    }
+  }
+</main>

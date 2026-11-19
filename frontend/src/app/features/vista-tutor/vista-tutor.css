@@ -1,0 +1,136 @@
+.pantalla {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  font-family: var(--fuente-base);
+}
+
+.estado {
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.estado-error {
+  text-align: center;
+}
+
+.estado-error p {
+  color: var(--color-error);
+  margin-top: 0;
+}
+
+/* Barra superior con los datos del alumno */
+.barra-alumno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 16px 24px;
+  background: var(--color-tarjeta);
+  border: 2px solid var(--color-primario);
+  border-radius: 0;
+}
+
+.dato {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.dato svg {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+/* Tres tarjetas con tablas, una al lado de la otra */
+.tablas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.tarjeta {
+  background: var(--color-tarjeta);
+  padding: 16px;
+  border-radius: 0;
+}
+
+.tarjeta header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-titulo);
+  margin-bottom: 12px;
+}
+
+.tarjeta header svg {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.tarjeta h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-fondo);
+}
+
+th {
+  background: var(--color-fondo);
+  color: var(--color-titulo);
+}
+
+td.vacio {
+  text-align: center;
+  padding: 24px 8px;
+  font-style: italic;
+}
+
+/* Promedio general */
+.promedio {
+  align-self: center;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 48px;
+  background: var(--color-tarjeta);
+  border-radius: 0;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.promedio span {
+  color: var(--color-titulo);
+}
+
+.boton {
+  background: var(--color-primario);
+  color: var(--color-tarjeta);
+  border: 0;
+  border-radius: 0;
+  padding: 10px 20px;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 1000px) {
+  .tablas {
+    grid-template-columns: 1fr;
+  }
+}
