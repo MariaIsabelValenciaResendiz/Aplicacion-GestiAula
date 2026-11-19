@@ -107,6 +107,9 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod());
 });
 
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IUsuarioActual, GestiAula.Api.Services.UsuarioActual>();
+
 var app = builder.Build();
 
 // Pipeline HTTP
