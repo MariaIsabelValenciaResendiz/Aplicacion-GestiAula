@@ -91,7 +91,7 @@ td {
 }
 
 th {
-  background: var(--color-fondo);
+  background: var(--color-encabezado-tabla);
   color: var(--color-titulo);
 }
 
