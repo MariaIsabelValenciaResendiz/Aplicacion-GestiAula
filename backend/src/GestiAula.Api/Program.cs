@@ -39,6 +39,16 @@ builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAlumnoReposi
 builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IGrupoRepository,
     GestiAula.Infrastructure.Repositories.GrupoRepository>();
 
+     builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAsignaturaRepository,
+           GestiAula.Infrastructure.Repositories.AsignaturaRepository>();
+       builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.ITrabajoRepository,
+           GestiAula.Infrastructure.Repositories.TrabajoRepository>();
+       builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAsistenciaRepository,
+           GestiAula.Infrastructure.Repositories.AsistenciaRepository>();
+       builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IMatriculaRepository,
+           GestiAula.Infrastructure.Repositories.MatriculaRepository>();
+
+
     builder.Services.AddInfrastructure(
     builder.Configuration.GetConnectionString("GestiAula")
         ?? throw new InvalidOperationException("Falta la cadena de conexión GestiAula."));
