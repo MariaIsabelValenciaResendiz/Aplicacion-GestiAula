@@ -8,11 +8,16 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, LoginResult>
 {
     private readonly IAuthRepository _authRepository;
     private readonly IPasswordHasher _passwordHasher;
+    private readonly IGeneradorToken _generadorToken;
 
-    public LoginCommandHandler(IAuthRepository authRepository, IPasswordHasher passwordHasher)
+    public LoginCommandHandler(
+        IAuthRepository authRepository,
+        IPasswordHasher passwordHasher,
+        IGeneradorToken generadorToken)
     {
         _authRepository = authRepository;
         _passwordHasher = passwordHasher;
+        _generadorToken = generadorToken;
     }
 
     public async Task<LoginResult> Handle(LoginCommand request, CancellationToken cancellationToken)
@@ -24,6 +29,8 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, LoginResult>
             throw new CredencialesInvalidasException();
         }
 
-        return new LoginResult(cuenta.Id, cuenta.Nombre, cuenta.Rol);
+        var token = _generadorToken.Generar(cuenta.Id, cuenta.Nombre, cuenta.Rol);
+
+        return new LoginResult(cuenta.Id, cuenta.Nombre, cuenta.Rol, token);
     }
 }

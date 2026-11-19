@@ -1,0 +1,11 @@
+namespace GestiAula.Infrastructure.Services;
+
+public class OpcionesJwt
+{
+    public const string Seccion = "Jwt";
+
+    public string Emisor { get; set; } = string.Empty;
+    public string Audiencia { get; set; } = string.Empty;
+    public string Clave { get; set; } = string.Empty;
+    public int MinutosDeVigencia { get; set; } = 60;
+}
