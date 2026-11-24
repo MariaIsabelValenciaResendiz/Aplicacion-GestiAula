@@ -29,7 +29,7 @@
   gap: 16px 32px;
   padding: 16px 24px;
   background: var(--color-tarjeta);
-  border-radius: 0;
+  border-radius: 40px;
 }
 
 .dato {
@@ -40,10 +40,11 @@
   font-weight: bold;
 }
 
-.dato svg {
+.dato img {
   width: 48px;
   height: 48px;
   flex-shrink: 0;
+  object-fit: contain;
 }
 
 /* Tres tarjetas con tablas, una al lado de la otra */
@@ -132,4 +133,82 @@ td.vacio {
   .tablas {
     grid-template-columns: 1fr;
   }
+}
+
+/* Fila inferior: Promedio a la izquierda y botón de cerrar sesión a la derecha */
+.fila-final {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.boton-cerrar-sesion {
+  padding: 14px 32px;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-boton-cerrar-sesion);
+  color: #000;
+  font-family: var(--fuente-base);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.boton-cerrar-sesion:hover,
+.boton-cerrar-sesion:focus-visible {
+  filter: brightness(0.95);
+}
+
+/* Fondo verde del diseño, solo para esta pantalla. */
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-fondo);
+  border-top: 56px solid var(--color-primario);
+  border-bottom: 56px solid var(--color-primario);
+}
+
+/* Encabezado: logo, fecha y nombre del tutor (ocupa todo el ancho, con línea turquesa abajo) */
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: -24px -24px 0;
+  padding: 12px 24px;
+  background: var(--color-fondo);
+  border-bottom: 6px solid var(--color-primario);
+}
+
+.encabezado .logo {
+  height: 64px;
+  width: auto;
+}
+
+.encabezado-datos {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.fecha,
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #000;
+}
+
+.fecha img,
+.usuario img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.usuario {
+  padding-left: 32px;
+  border-left: 1px solid #333;
 }

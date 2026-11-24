@@ -1,5 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { SesionService } from '../../core/services/sesion.service';
 import { AlumnoDelTutor } from './models/alumno-del-tutor.model';
 import { VistaTutorService } from './services/vista-tutor.service';
 
@@ -15,10 +17,21 @@ import { VistaTutorService } from './services/vista-tutor.service';
 })
 export class VistaTutor implements OnInit {
   private readonly servicio = inject(VistaTutorService);
+  private readonly router = inject(Router);
+  private readonly sesion = inject(SesionService);
 
   protected readonly alumno = signal<AlumnoDelTutor | null>(null);
   protected readonly cargando = signal(true);
   protected readonly mensajeError = signal('');
+
+  // Fecha de hoy para el encabezado, por ejemplo "23-noviembre-2026".
+  protected readonly fechaHoy = this.formatearFecha(new Date());
+
+  private formatearFecha(f: Date): string {
+    const dia = String(f.getDate()).padStart(2, '0');
+    const mes = new Intl.DateTimeFormat('es-MX', { month: 'long' }).format(f);
+    return dia + '-' + mes + '-' + f.getFullYear();
+  }
 
   // Nombre completo del alumno, por ejemplo "Mateo Ramirez Perez".
   protected readonly nombreCompleto = computed(() => {
@@ -50,6 +63,12 @@ export class VistaTutor implements OnInit {
         this.mensajeError.set(this.textoDeError(error.status));
       }
     });
+  }
+
+  /** Cierra la sesión (borra al usuario guardado) y vuelve a la pantalla de login. */
+  protected cerrarSesion(): void {
+    this.sesion.cerrar();
+    this.router.navigate(['/login']);
   }
 
   private textoDeError(estado: number): string {
