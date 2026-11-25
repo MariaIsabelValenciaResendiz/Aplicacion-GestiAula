@@ -50,6 +50,10 @@ builder.Services.AddSingleton<GestiAula.Application.Common.Interfaces.IPasswordH
 builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAuthRepository,
     GestiAula.Infrastructure.Repositories.AuthRepository>();
 
+// Información de grupos (Director)
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IGrupoConsultaRepository,
+    GestiAula.Infrastructure.Repositories.GrupoConsultaRepository>();
+
 // Registrar alumno + tutor
 builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IAlumnoRepository,
     GestiAula.Infrastructure.Repositories.AlumnoRepository>();
