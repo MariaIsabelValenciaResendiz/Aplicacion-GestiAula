@@ -338,7 +338,7 @@ export class Ciclos {
 
   /** Mensaje de error de un campo de cualquiera de los dos formularios. */
   protected mensaje(formulario: 'nuevo' | 'edicion', campo: string): string | null {
-    const grupo = formulario === 'nuevo' ? this.formNuevo : this.formEdicion;
+        const grupo: AbstractControl = formulario === 'nuevo' ? this.formNuevo : this.formEdicion;
     const c = grupo.get(campo);
     if (!c || !(c.touched || c.dirty)) return null;
 
