@@ -90,9 +90,13 @@
             </tbody>
           </table>
         </div>
+                @if (!materias().length) {
+          <p class="vacio">Este grupo todavía no tiene materias registradas.</p>
+        }
         <p class="total">Total de alumnos: <strong>{{ filas().length }}</strong></p>
       }
     } @else {
+
       <p class="vacio">Elige un ciclo y un grupo para ver su información.</p>
     }
   </section>

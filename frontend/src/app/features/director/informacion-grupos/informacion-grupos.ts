@@ -76,7 +76,8 @@ export class InformacionGrupos {
   /** true cuando ya llegó la información pero no hay materias o no hay alumnos. */
   protected readonly sinDatos = computed(() => {
     const info = this.informacion();
-    return !!info && (info.materias.length === 0 || info.alumnos.length === 0);
+        return !!info && info.alumnos.length === 0;
+
   });
 
   constructor() {
