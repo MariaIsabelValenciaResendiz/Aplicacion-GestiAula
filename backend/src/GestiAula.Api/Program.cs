@@ -76,6 +76,10 @@ builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.ICalificacion
 builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IDocenteRepository,
     GestiAula.Infrastructure.Repositories.DocenteRepository>();
 
+// Ciclos escolares (Director)
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.ICicloRepository,
+    GestiAula.Infrastructure.Repositories.CicloRepository>();
+
 builder.Services.AddInfrastructure(
     builder.Configuration.GetConnectionString("GestiAula")
         ?? throw new InvalidOperationException("Falta la cadena de conexión GestiAula."),
