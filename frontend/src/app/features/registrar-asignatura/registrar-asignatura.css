@@ -53,7 +53,7 @@ h1 { margin: 0 0 18px; text-align: center; color: var(--color-titulo); font-size
 .botones { display: flex; gap: 10px; justify-content: center; margin-top: 12px; }
 .btn { padding: 10px 18px; border: 0; border-radius: 0; font-weight: bold; cursor: pointer; color: #fff; }
 .btn:disabled { opacity: 0.6; cursor: default; }
-.guardar { background: var(--verde); }
+.guardar { background: var(--verde); color: #000; }
 .limpiar { background: var(--morado); color: #000; }
 .cancelar { background: var(--gris); color: #000; }
 
