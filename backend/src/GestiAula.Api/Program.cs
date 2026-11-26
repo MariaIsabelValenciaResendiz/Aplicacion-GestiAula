@@ -86,7 +86,11 @@ builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IGrupoCicloRe
 // Búsqueda de alumnos (Director)
 builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IBusquedaAlumnoRepository,
     GestiAula.Infrastructure.Repositories.BusquedaAlumnoRepository>();
-    
+
+// Información de grupos (Director)
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IInformacionGrupoRepository,
+    GestiAula.Infrastructure.Repositories.InformacionGrupoRepository>();
+
 builder.Services.AddInfrastructure(
     builder.Configuration.GetConnectionString("GestiAula")
         ?? throw new InvalidOperationException("Falta la cadena de conexión GestiAula."),
