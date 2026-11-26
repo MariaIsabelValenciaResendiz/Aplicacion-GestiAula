@@ -1,7 +1,7 @@
 /* Colores propios de esta pantalla (los generales vienen de styles.css) */
 :host {
   --campo: #dac6ef;
-  --generar: #128f8b;
+  --generar: var(--color-primario);
   --regresar: #8195ef;
   --encabezado-tabla: #07439b;
   --prom: #e7f0ff;

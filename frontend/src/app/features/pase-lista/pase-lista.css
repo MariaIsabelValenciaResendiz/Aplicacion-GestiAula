@@ -1,7 +1,7 @@
 /* Colores propios de esta pantalla (los generales vienen de styles.css) */
 :host {
   --campo: #dac6ef;
-  --guardar: #128f8b;
+  --guardar: var(--color-primario);
   --limpiar: #8195ef;
   --cancelar: #ffd0d0;
   --azul-aviso: #c2cdff;
