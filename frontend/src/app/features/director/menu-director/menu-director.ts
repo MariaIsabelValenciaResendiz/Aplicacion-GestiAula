@@ -30,7 +30,7 @@ export class MenuDirector {
 
   protected readonly opciones: OpcionMenu[] = [
     { id: 'grupos', etiqueta: 'Información de grupos', icono: 'grupos', ruta: '/director/informacion-grupos' },
-    { id: 'alumnos', etiqueta: 'Búsqueda de alumnos', icono: 'busqueda' },
+    { id: 'alumnos', etiqueta: 'Búsqueda de alumnos', icono: 'busqueda', ruta: '/director/busqueda-alumnos' },
     { id: 'docentes', etiqueta: 'Gestión de docentes', icono: 'docentes', ruta: '/director/docentes' },
     { id: 'ciclo', etiqueta: 'Configuración del ciclo escolar', icono: 'ciclo', ruta: '/director/ciclos' }
   ];

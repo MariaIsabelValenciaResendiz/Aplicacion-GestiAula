@@ -12,6 +12,7 @@ import { MenuDirector } from './features/director/menu-director/menu-director';
 import { Docentes } from './features/director/docentes/docentes';
 import { Ciclos } from './features/director/ciclos/ciclos';
 import { InformacionGrupos } from './features/director/informacion-grupos/informacion-grupos';
+import { BusquedaAlumnos } from './features/director/busqueda-alumnos/busqueda-alumnos';
 import { VistaTutor } from './features/vista-tutor/vista-tutor';
 
 export const routes: Routes = [
@@ -40,6 +41,7 @@ export const routes: Routes = [
   { path: 'director/docentes', component: Docentes, canActivate: [rolGuard('Director')] },
   { path: 'director/ciclos', component: Ciclos, canActivate: [rolGuard('Director')] },
   { path: 'director/informacion-grupos', component: InformacionGrupos, canActivate: [rolGuard('Director')] },
+  { path: 'director/busqueda-alumnos', component: BusquedaAlumnos, canActivate: [rolGuard('Director')] },
 
   // Vista del Tutor (solo lectura). Solo entra quien inició sesión como Tutor.
   { path: 'tutor', component: VistaTutor, canActivate: [rolGuard('Tutor')] },
