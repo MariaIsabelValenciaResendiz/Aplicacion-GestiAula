@@ -1,0 +1,83 @@
+using GestiAula.Application.Common.Interfaces;
+using GestiAula.Application.Common.Models;
+using GestiAula.Domain.Entities;
+using GestiAula.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+
+namespace GestiAula.Infrastructure.Repositories;
+
+public class DocenteRepository : IDocenteRepository
+{
+    private readonly GestiAulaDbContext _contexto;
+
+    public DocenteRepository(GestiAulaDbContext contexto)
+    {
+        _contexto = contexto;
+    }
+
+    public async Task<string> GenerarExpedienteAsync(CancellationToken cancellationToken)
+    {
+        var prefijo = DateTime.Now.Year.ToString();
+
+        // El expediente del docente es su usuario y el del alumno es el usuario del tutor,
+        // así que el consecutivo se calcula con las dos tablas para que nunca se repita.
+        var ultimoDocente = await _contexto.Profesores
+            .AsNoTracking()
+            .Where(p => p.Expediente.StartsWith(prefijo))
+            .OrderByDescending(p => p.Expediente)
+            .Select(p => p.Expediente)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        var ultimoAlumno = await _contexto.Alumnos
+            .AsNoTracking()
+            .Where(a => a.Expediente.StartsWith(prefijo))
+            .OrderByDescending(a => a.Expediente)
+            .Select(a => a.Expediente)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        var mayor = Math.Max(Consecutivo(ultimoDocente, prefijo), Consecutivo(ultimoAlumno, prefijo));
+
+        return prefijo + (mayor + 1).ToString("D4");
+    }
+
+    public Task<bool> ExisteCurpAsync(string curp, CancellationToken cancellationToken)
+    {
+        return _contexto.Profesores
+            .AsNoTracking()
+            .AnyAsync(p => p.Curp == curp, cancellationToken);
+    }
+
+    public async Task<int> AgregarAsync(Profesor docente, CancellationToken cancellationToken)
+    {
+        _contexto.Profesores.Add(docente);
+        await _contexto.SaveChangesAsync(cancellationToken);
+        return docente.Id;
+    }
+
+    public async Task<IReadOnlyList<DocenteResumen>> ListarAsync(CancellationToken cancellationToken)
+    {
+        return await _contexto.Profesores
+            .AsNoTracking()
+            .OrderBy(p => p.Expediente)
+            .Select(p => new DocenteResumen(
+                p.Id,
+                p.Expediente,
+                p.Nombre,
+                p.ApellidoPaterno,
+                p.ApellidoMaterno,
+                p.Correo,
+                p.Activo))
+            .ToListAsync(cancellationToken);
+    }
+
+    // Toma los últimos 4 dígitos de un expediente como "20260007" (devuelve 7). Sin expediente, 0.
+    private static int Consecutivo(string? expediente, string prefijo)
+    {
+        if (expediente is null || expediente.Length <= prefijo.Length)
+        {
+            return 0;
+        }
+
+        return int.TryParse(expediente.AsSpan(prefijo.Length), out var numero) ? numero : 0;
+    }
+}
