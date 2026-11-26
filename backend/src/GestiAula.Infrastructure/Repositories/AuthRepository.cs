@@ -36,7 +36,7 @@ public class AuthRepository : IAuthRepository
 
         var profesor = await _contexto.Profesores
             .AsNoTracking()
-            .Where(p => p.NombreUsuario == usuario)
+            .Where(p => p.NombreUsuario == usuario && p.Activo)
             .Select(p => new CuentaAcceso
             {
                 Id = p.Id,
