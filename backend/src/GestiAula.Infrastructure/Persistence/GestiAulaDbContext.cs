@@ -20,6 +20,7 @@ public class GestiAulaDbContext : DbContext
        public DbSet<Asistencia> Asistencias => Set<Asistencia>();
        public DbSet<Trabajo> Trabajos => Set<Trabajo>();
        public DbSet<CalificacionFinal> CalificacionesFinales => Set<CalificacionFinal>();
+           public DbSet<CicloEscolar> CiclosEscolares => Set<CicloEscolar>();
 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

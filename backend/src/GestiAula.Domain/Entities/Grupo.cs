@@ -11,4 +11,8 @@ public class Grupo
 
     public int? ProfesorId { get; set; }
     public Profesor? Profesor { get; set; }
+
+    // Ciclo escolar al que pertenece el grupo (opcional por ahora, para los grupos que ya existen).
+    public int? CicloEscolarId { get; set; }
+    public CicloEscolar? CicloEscolar { get; set; }
 }

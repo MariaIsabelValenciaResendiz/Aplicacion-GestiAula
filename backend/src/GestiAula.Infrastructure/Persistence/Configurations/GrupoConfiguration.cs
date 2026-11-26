@@ -23,5 +23,13 @@ public class GrupoConfiguration : IEntityTypeConfiguration<Grupo>
             .WithMany()
             .HasForeignKey(g => g.ProfesorId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne(g => g.CicloEscolar)
+            .WithMany()
+            .HasForeignKey(g => g.CicloEscolarId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // No se repite el mismo grupo (por ejemplo 1° A) dentro de un ciclo.
+        builder.HasIndex(g => new { g.CicloEscolarId, g.Grado, g.Nombre }).IsUnique();
     }
 }
