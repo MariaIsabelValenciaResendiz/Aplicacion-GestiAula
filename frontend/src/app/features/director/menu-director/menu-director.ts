@@ -29,10 +29,10 @@ export class MenuDirector {
   protected readonly fechaHoy = this.formatearFecha(new Date());
 
   protected readonly opciones: OpcionMenu[] = [
-    { id: 'grupos', etiqueta: 'Información de grupos', icono: 'grupos' },
+    { id: 'grupos', etiqueta: 'Información de grupos', icono: 'grupos', ruta: '/director/informacion-grupos' },
     { id: 'alumnos', etiqueta: 'Búsqueda de alumnos', icono: 'busqueda' },
-    { id: 'docentes', etiqueta: 'Gestión de docentes', icono: 'docentes' },
-    { id: 'ciclo', etiqueta: 'Configuración del ciclo escolar', icono: 'ciclo' }
+    { id: 'docentes', etiqueta: 'Gestión de docentes', icono: 'docentes', ruta: '/director/docentes' },
+    { id: 'ciclo', etiqueta: 'Configuración del ciclo escolar', icono: 'ciclo', ruta: '/director/ciclos' }
   ];
 
   protected abrir(opcion: OpcionMenu): void {
