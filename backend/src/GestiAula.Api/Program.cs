@@ -79,11 +79,17 @@ builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IDocenteRepos
 // Ciclos escolares (Director)
 builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.ICicloRepository,
     GestiAula.Infrastructure.Repositories.CicloRepository>();
-builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IInformacionGrupoRepository,
-    GestiAula.Infrastructure.Repositories.InformacionGrupoRepository>();
 
 builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IGrupoCicloRepository,
     GestiAula.Infrastructure.Repositories.GrupoCicloRepository>();
+
+// Búsqueda de alumnos (Director)
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IBusquedaAlumnoRepository,
+    GestiAula.Infrastructure.Repositories.BusquedaAlumnoRepository>();
+
+// Información de grupos (Director)
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IInformacionGrupoRepository,
+    GestiAula.Infrastructure.Repositories.InformacionGrupoRepository>();
 
 builder.Services.AddInfrastructure(
     builder.Configuration.GetConnectionString("GestiAula")
