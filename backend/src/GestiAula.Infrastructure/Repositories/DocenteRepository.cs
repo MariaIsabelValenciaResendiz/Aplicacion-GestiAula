@@ -47,6 +47,13 @@ public class DocenteRepository : IDocenteRepository
             .AnyAsync(p => p.Curp == curp, cancellationToken);
     }
 
+    public Task<bool> ExisteCurpEnOtroDocenteAsync(string curp, int idDocente, CancellationToken cancellationToken)
+    {
+        return _contexto.Profesores
+            .AsNoTracking()
+            .AnyAsync(p => p.Curp == curp && p.Id != idDocente, cancellationToken);
+    }
+
     public async Task<int> AgregarAsync(Profesor docente, CancellationToken cancellationToken)
     {
         _contexto.Profesores.Add(docente);
@@ -68,6 +75,36 @@ public class DocenteRepository : IDocenteRepository
                 p.Correo,
                 p.Activo))
             .ToListAsync(cancellationToken);
+    }
+
+    public Task<DocenteDetalle?> BuscarPorExpedienteAsync(string expediente, CancellationToken cancellationToken)
+    {
+        return _contexto.Profesores
+            .AsNoTracking()
+            .Where(p => p.Expediente == expediente)
+            .Select(p => new DocenteDetalle(
+                p.Id,
+                p.Expediente,
+                p.Nombre,
+                p.ApellidoPaterno,
+                p.ApellidoMaterno,
+                p.Curp,
+                p.FechaNacimiento,
+                p.Correo,
+                p.Telefono1,
+                p.Telefono2,
+                p.Activo))
+            .FirstOrDefaultAsync(cancellationToken);
+    }
+
+    public Task<Profesor?> ObtenerPorIdAsync(int id, CancellationToken cancellationToken)
+    {
+        return _contexto.Profesores.FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
+    }
+
+    public Task GuardarCambiosAsync(CancellationToken cancellationToken)
+    {
+        return _contexto.SaveChangesAsync(cancellationToken);
     }
 
     // Toma los últimos 4 dígitos de un expediente como "20260007" (devuelve 7). Sin expediente, 0.
