@@ -173,6 +173,42 @@ namespace GestiAula.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("GestiAula.Domain.Entities.CicloEscolar", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Descripcion")
+                        .HasMaxLength(300)
+                        .HasColumnType("varchar(300)");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("varchar(15)");
+
+                    b.Property<DateTime?>("FechaFin")
+                        .HasColumnType("date");
+
+                    b.Property<DateTime?>("FechaInicio")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(9)
+                        .HasColumnType("varchar(9)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nombre")
+                        .IsUnique();
+
+                    b.ToTable("CiclosEscolares", (string)null);
+                });
+
             modelBuilder.Entity("GestiAula.Domain.Entities.CuentaTutor", b =>
                 {
                     b.Property<int>("IdCuentaTutor")
@@ -268,6 +304,9 @@ namespace GestiAula.Infrastructure.Persistence.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("CicloEscolarId")
+                        .HasColumnType("int");
+
                     b.Property<int?>("DirectorId")
                         .HasColumnType("int");
 
@@ -290,6 +329,9 @@ namespace GestiAula.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("ProfesorId");
 
+                    b.HasIndex("CicloEscolarId", "Grado", "Nombre")
+                        .IsUnique();
+
                     b.ToTable("Grupos", (string)null);
                 });
 
@@ -300,6 +342,11 @@ namespace GestiAula.Infrastructure.Persistence.Migrations
                         .HasColumnType("int");
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(true);
 
                     b.Property<string>("ApellidoMaterno")
                         .IsRequired()
@@ -323,6 +370,14 @@ namespace GestiAula.Infrastructure.Persistence.Migrations
 
                     b.Property<int>("DirectorId")
                         .HasColumnType("int");
+
+                    b.Property<string>("Expediente")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar(10)");
+
+                    b.Property<DateTime?>("FechaNacimiento")
+                        .HasColumnType("date");
 
                     b.Property<string>("HashContrasena")
                         .IsRequired()
@@ -354,6 +409,9 @@ namespace GestiAula.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.HasIndex("DirectorId");
+
+                    b.HasIndex("Expediente")
+                        .IsUnique();
 
                     b.HasIndex("NombreUsuario")
                         .IsUnique();
@@ -511,6 +569,11 @@ namespace GestiAula.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("GestiAula.Domain.Entities.Grupo", b =>
                 {
+                    b.HasOne("GestiAula.Domain.Entities.CicloEscolar", "CicloEscolar")
+                        .WithMany()
+                        .HasForeignKey("CicloEscolarId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("GestiAula.Domain.Entities.Director", "Director")
                         .WithMany()
                         .HasForeignKey("DirectorId")
@@ -520,6 +583,8 @@ namespace GestiAula.Infrastructure.Persistence.Migrations
                         .WithMany()
                         .HasForeignKey("ProfesorId")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("CicloEscolar");
 
                     b.Navigation("Director");
 
