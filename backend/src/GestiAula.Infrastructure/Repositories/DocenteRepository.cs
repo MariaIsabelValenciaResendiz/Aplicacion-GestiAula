@@ -3,6 +3,7 @@ using GestiAula.Application.Common.Models;
 using GestiAula.Domain.Entities;
 using GestiAula.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using GestiAula.Domain.Enums;
 
 namespace GestiAula.Infrastructure.Repositories;
 
@@ -61,10 +62,18 @@ public class DocenteRepository : IDocenteRepository
         return docente.Id;
     }
 
-    public async Task<IReadOnlyList<DocenteResumen>> ListarAsync(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<DocenteResumen>> ListarAsync(
+        bool soloActivos,
+        CancellationToken cancellationToken)
     {
-        return await _contexto.Profesores
-            .AsNoTracking()
+        var consulta = _contexto.Profesores.AsNoTracking();
+
+        if (soloActivos)
+        {
+            consulta = consulta.Where(p => p.Activo);
+        }
+
+        return await consulta
             .OrderBy(p => p.Expediente)
             .Select(p => new DocenteResumen(
                 p.Id,
@@ -100,6 +109,20 @@ public class DocenteRepository : IDocenteRepository
     public Task<Profesor?> ObtenerPorIdAsync(int id, CancellationToken cancellationToken)
     {
         return _contexto.Profesores.FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
+    }
+
+        public async Task LiberarGruposAsync(int idDocente, CancellationToken cancellationToken)
+    {
+        // Los grupos de ciclos finalizados conservan a su docente como historial.
+        var grupos = await _contexto.Grupos
+            .Where(g => g.ProfesorId == idDocente
+                && (g.CicloEscolar == null || g.CicloEscolar.Estado != EstadoCiclo.Finalizado))
+            .ToListAsync(cancellationToken);
+
+        foreach (var grupo in grupos)
+        {
+            grupo.ProfesorId = null;
+        }
     }
 
     public Task GuardarCambiosAsync(CancellationToken cancellationToken)

@@ -80,6 +80,9 @@ builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IDocenteRepos
 builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.ICicloRepository,
     GestiAula.Infrastructure.Repositories.CicloRepository>();
 
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IGrupoCicloRepository,
+    GestiAula.Infrastructure.Repositories.GrupoCicloRepository>();
+
 builder.Services.AddInfrastructure(
     builder.Configuration.GetConnectionString("GestiAula")
         ?? throw new InvalidOperationException("Falta la cadena de conexión GestiAula."),

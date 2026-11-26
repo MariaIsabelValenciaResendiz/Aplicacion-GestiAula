@@ -16,13 +16,18 @@ public interface IDocenteRepository
     // Guarda el docente y devuelve su Id.
     Task<int> AgregarAsync(Profesor docente, CancellationToken cancellationToken);
 
-    Task<IReadOnlyList<DocenteResumen>> ListarAsync(CancellationToken cancellationToken);
+    // soloActivos = true deja fuera a los docentes dados de baja.
+    Task<IReadOnlyList<DocenteResumen>> ListarAsync(bool soloActivos, CancellationToken cancellationToken);
 
     // Solo lectura: para mostrar los datos en pantalla.
     Task<DocenteDetalle?> BuscarPorExpedienteAsync(string expediente, CancellationToken cancellationToken);
 
     // Con seguimiento de EF: para modificar y luego llamar a GuardarCambiosAsync.
     Task<Profesor?> ObtenerPorIdAsync(int id, CancellationToken cancellationToken);
+
+    // Deja "sin asignar" los grupos del docente que están en ciclos no finalizados.
+    // No guarda: los cambios se confirman con GuardarCambiosAsync.
+    Task LiberarGruposAsync(int idDocente, CancellationToken cancellationToken);
 
     Task GuardarCambiosAsync(CancellationToken cancellationToken);
 }

@@ -17,6 +17,6 @@ public class ListarDocentesQueryHandler : IRequestHandler<ListarDocentesQuery, I
         ListarDocentesQuery request,
         CancellationToken cancellationToken)
     {
-        return _docentes.ListarAsync(cancellationToken);
+        return _docentes.ListarAsync(request.SoloActivos, cancellationToken);
     }
 }
