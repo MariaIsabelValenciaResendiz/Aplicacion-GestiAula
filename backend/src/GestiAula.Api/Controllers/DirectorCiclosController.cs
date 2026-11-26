@@ -4,6 +4,7 @@ using GestiAula.Application.Features.Ciclos.IniciarCiclo;
 using GestiAula.Application.Features.Ciclos.ListarCiclos;
 using GestiAula.Application.Features.Ciclos.ModificarCiclo;
 using GestiAula.Application.Features.Ciclos.ObtenerCiclo;
+using GestiAula.Application.Features.Grupos.ListarGruposDelCiclo;
 using GestiAula.Domain.Enums;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -39,6 +40,14 @@ public class DirectorCiclosController : ControllerBase
     {
         var ciclo = await _mediator.Send(new ObtenerCicloQuery(id), cancellationToken);
         return Ok(ciclo);
+    }
+
+    // Los grupos del ciclo, con su docente y su total de alumnos (para la ventana de asignar docente).
+    [HttpGet("{id:int}/grupos")]
+    public async Task<IActionResult> ListarGrupos(int id, CancellationToken cancellationToken)
+    {
+        var grupos = await _mediator.Send(new ListarGruposDelCicloQuery(id), cancellationToken);
+        return Ok(grupos);
     }
 
     [HttpPost]

@@ -23,9 +23,13 @@ public class BajaDocenteCommandHandler : IRequestHandler<BajaDocenteCommand, Uni
             throw new ConflictoException("El docente ya está dado de baja.");
         }
 
+        // Sus grupos de ciclos vigentes quedan "sin asignar" para que el Director los reasigne.
+        await _docentes.LiberarGruposAsync(docente.Id, cancellationToken);
+
         // Baja lógica: no se borra, para conservar su historial.
         docente.Activo = false;
 
+        // Un solo guardado: se da de baja y se liberan los grupos, o no se hace nada.
         await _docentes.GuardarCambiosAsync(cancellationToken);
 
         return Unit.Value;
