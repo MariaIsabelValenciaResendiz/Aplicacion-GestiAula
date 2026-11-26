@@ -79,6 +79,8 @@ builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IDocenteRepos
 // Ciclos escolares (Director)
 builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.ICicloRepository,
     GestiAula.Infrastructure.Repositories.CicloRepository>();
+builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IInformacionGrupoRepository,
+    GestiAula.Infrastructure.Repositories.InformacionGrupoRepository>();
 
 builder.Services.AddScoped<GestiAula.Application.Common.Interfaces.IGrupoCicloRepository,
     GestiAula.Infrastructure.Repositories.GrupoCicloRepository>();
