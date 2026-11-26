@@ -9,6 +9,9 @@ import { RegistroTrabajo } from './features/registro-trabajo/registro-trabajo';
 import { PaseLista } from './features/pase-lista/pase-lista';
 import { Calificaciones } from './features/calificaciones/calificaciones';
 import { MenuDirector } from './features/director/menu-director/menu-director';
+import { Docentes } from './features/director/docentes/docentes';
+import { Ciclos } from './features/director/ciclos/ciclos';
+import { InformacionGrupos } from './features/director/informacion-grupos/informacion-grupos';
 import { VistaTutor } from './features/vista-tutor/vista-tutor';
 
 export const routes: Routes = [
@@ -32,8 +35,11 @@ export const routes: Routes = [
     ],
   },
 
-  // Menú del Director (protegido por rol).
+  // Menú del Director y sus pantallas (protegidas por rol).
   { path: 'director', component: MenuDirector, canActivate: [rolGuard('Director')] },
+  { path: 'director/docentes', component: Docentes, canActivate: [rolGuard('Director')] },
+  { path: 'director/ciclos', component: Ciclos, canActivate: [rolGuard('Director')] },
+  { path: 'director/informacion-grupos', component: InformacionGrupos, canActivate: [rolGuard('Director')] },
 
   // Vista del Tutor (solo lectura). Solo entra quien inició sesión como Tutor.
   { path: 'tutor', component: VistaTutor, canActivate: [rolGuard('Tutor')] },
