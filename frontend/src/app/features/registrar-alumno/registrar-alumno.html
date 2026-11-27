@@ -95,11 +95,25 @@
     @if (lista().length) {
       <table>
         <thead>
-          <tr><th>No. lista</th><th>Nombre completo</th><th>Apellido paterno</th></tr>
+          <tr><th>No. lista</th><th>Nombre completo</th><th>Apellido paterno</th><th>Contraseña del tutor</th></tr>
         </thead>
         <tbody>
           @for (a of lista(); track a.idAlumno) {
-            <tr><td>{{ a.numeroLista }}</td><td>{{ a.nombre }}</td><td>{{ a.apellido1 }}</td></tr>
+            <tr>
+              <td>{{ a.numeroLista }}</td>
+              <td>{{ a.nombre }}</td>
+              <td>{{ a.apellido1 }}</td>
+              <td>
+                <button
+                  type="button"
+                  class="boton secundario"
+                  (click)="pedirRestablecer(a)"
+                  [attr.aria-label]="'Restablecer la contraseña del tutor de ' + a.nombre + ' ' + a.apellido1"
+                >
+                  Restablecer
+                </button>
+              </td>
+            </tr>
           }
         </tbody>
       </table>
@@ -171,6 +185,53 @@
           {{ copiado() ? 'Copiado' : 'Copiar datos' }}
         </button>
         <button type="button" class="boton guardar" (click)="cerrarResultado()">Entendido</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Confirmación antes de cambiar la contraseña del Tutor -->
+@if (porRestablecer(); as alumno) {
+  <div class="velo">
+    <div class="ventana" role="dialog" aria-modal="true" aria-labelledby="titulo-confirmar">
+      <h2 id="titulo-confirmar">Restablecer contraseña</h2>
+      <p class="quien">{{ alumno.nombre }} {{ alumno.apellido1 }} · Número de lista {{ alumno.numeroLista }}</p>
+
+      <p class="nota">
+        Se generará una contraseña nueva para el Tutor. La contraseña actual dejará de funcionar.
+      </p>
+
+      <div class="botones-ventana">
+        <button type="button" class="boton limpiar" (click)="cancelarRestablecer()">Cancelar</button>
+        <button type="button" class="boton guardar" [disabled]="reiniciando()" (click)="confirmarRestablecer()">
+          {{ reiniciando() ? 'Generando…' : 'Restablecer' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Ventana con la contraseña nueva (solo se muestra esta vez) -->
+@if (reinicio(); as r) {
+  <div class="velo">
+    <div class="ventana" role="dialog" aria-modal="true" aria-labelledby="titulo-reinicio">
+      <h2 id="titulo-reinicio">Contraseña restablecida</h2>
+      <p class="quien">{{ nombreReinicio() }}</p>
+
+      <div class="credenciales">
+        <div><span>Usuario del Tutor (expediente)</span><strong>{{ r.usuario }}</strong></div>
+        <div><span>Contraseña nueva</span><strong>{{ r.passwordTemporal }}</strong></div>
+      </div>
+
+      <p class="nota">
+        Entrega estos datos al Tutor. La contraseña solo se muestra ahora y no se podrá consultar después.
+      </p>
+
+      <div class="botones-ventana">
+        <button type="button" class="boton limpiar" (click)="copiarReinicio(r)">
+          {{ copiado() ? 'Copiado' : 'Copiar datos' }}
+        </button>
+        <button type="button" class="boton guardar" (click)="cerrarReinicio()">Entendido</button>
       </div>
     </div>
   </div>

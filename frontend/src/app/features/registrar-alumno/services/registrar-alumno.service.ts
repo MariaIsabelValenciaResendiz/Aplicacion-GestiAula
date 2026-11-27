@@ -7,6 +7,7 @@ import { AlumnoLista } from '../models/alumno-lista.model';
 import { Grupo } from '../models/grupo.model';
 import { RegistrarAlumnoRequest } from '../models/registrar-alumno-request.model';
 import { RegistrarAlumnoResponse } from '../models/registrar-alumno-response.model';
+import { RestablecerContrasenaResponse } from '../models/restablecer-contrasena-response.model';
 
 /**
  * Servicio (parte del Modelo en MVVM): llama a la API de Registrar alumno.
@@ -33,6 +34,15 @@ export class RegistrarAlumnoService {
   // Registra al alumno y a su tutor. Devuelve el expediente y la contraseña temporal.
   registrar(datos: RegistrarAlumnoRequest): Observable<RegistrarAlumnoResponse> {
     return this.http.post<RegistrarAlumnoResponse>(`${this.apiUrl}/alumnos`, datos, this.opciones());
+  }
+
+  // Genera una contraseña nueva para el Tutor del alumno. La API la devuelve una sola vez.
+  restablecerContrasena(idAlumno: number): Observable<RestablecerContrasenaResponse> {
+    return this.http.post<RestablecerContrasenaResponse>(
+      `${this.apiUrl}/alumnos/${idAlumno}/restablecer-contrasena`,
+      {},
+      this.opciones(),
+    );
   }
 
   // PROVISIONAL: mientras no exista el login, la API identifica al profesor con este
