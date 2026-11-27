@@ -1,5 +1,5 @@
 <!-- View: solo pinta lo que prepara el ViewModel (ciclos.ts) -->
-<div class="pantalla">
+<main class="pantalla">
 
   <!-- Tarjeta izquierda: lista de ciclos con filtros -->
   <section class="tarjeta lista">
@@ -209,7 +209,7 @@
       <p class="aviso" [class.aviso-error]="avisoEsError()" role="alert">{{ a }}</p>
     }
   </section>
-</div>
+</main>
 
 <!-- Ventana para confirmar iniciar o finalizar -->
 @if (confirmar(); as accion) {
