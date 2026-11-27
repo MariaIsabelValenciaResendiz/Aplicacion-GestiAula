@@ -1,5 +1,6 @@
 using GestiAula.Application.Features.ListarAlumnosPorGrupo;
 using GestiAula.Application.Features.RegistrarAlumno;
+using GestiAula.Application.Features.RestablecerContrasenaTutor;
 
 namespace GestiAula.Application.Common.Interfaces;
 
@@ -19,4 +20,10 @@ public interface IAlumnoRepository
     // En UNA transacción (todo o nada): genera el expediente, guarda al tutor,
     // al alumno y su cuenta de acceso. Si algo falla, no se guarda nada.
     Task<ResultadoInscripcion> InscribirAsync(NuevaInscripcion datos, CancellationToken ct);
+
+    // Grupo y expediente de un alumno (null si no existe).
+    Task<AlumnoCuenta?> ObtenerCuentaAsync(int idAlumno, CancellationToken ct);
+
+    // Reemplaza el hash de la contraseña del Tutor. Devuelve cuántas cuentas cambió (0 o 1).
+    Task<int> ActualizarPasswordTutorAsync(int idAlumno, string passwordHash, CancellationToken ct);
 }
