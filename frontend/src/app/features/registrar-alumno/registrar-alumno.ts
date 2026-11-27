@@ -8,6 +8,7 @@ import { AlumnoLista } from './models/alumno-lista.model';
 import { Grupo } from './models/grupo.model';
 import { RegistrarAlumnoRequest } from './models/registrar-alumno-request.model';
 import { RegistrarAlumnoResponse } from './models/registrar-alumno-response.model';
+import { RestablecerContrasenaResponse } from './models/restablecer-contrasena-response.model';
 import { RegistrarAlumnoService } from './services/registrar-alumno.service';
 
 // CURP: 18 letras o números. Teléfono: 10 dígitos. Son las mismas reglas del backend.
@@ -38,6 +39,12 @@ export class RegistrarAlumno {
   protected readonly resultado = signal<RegistrarAlumnoResponse | null>(null);
   protected readonly copiado = signal(false);
   protected readonly mostrarTutor = signal(false);
+
+  // Restablecer la contraseña del Tutor: primero se confirma, luego se muestra la contraseña nueva.
+  protected readonly porRestablecer = signal<AlumnoLista | null>(null);
+  protected readonly reiniciando = signal(false);
+  protected readonly reinicio = signal<RestablecerContrasenaResponse | null>(null);
+  protected readonly nombreReinicio = signal('');
 
   // Fecha de hoy (aaaa-mm-dd) para que no se pueda elegir una fecha de nacimiento futura.
   protected readonly hoy = (() => {
@@ -180,6 +187,52 @@ export class RegistrarAlumno {
 
   protected async copiar(r: RegistrarAlumnoResponse): Promise<void> {
     const texto = `Usuario: ${r.usuarioTutor}\nContraseña temporal: ${r.passwordTemporal}`;
+    try {
+      await navigator.clipboard.writeText(texto);
+      this.copiado.set(true);
+    } catch {
+      this.aviso.set('No se pudo copiar. Anota los datos a mano.');
+    }
+  }
+
+  // Paso 1: el profesor elige un alumno y se le pide confirmar.
+  protected pedirRestablecer(alumno: AlumnoLista): void {
+    this.aviso.set(null);
+    this.porRestablecer.set(alumno);
+  }
+
+  protected cancelarRestablecer(): void {
+    this.porRestablecer.set(null);
+  }
+
+  // Paso 2: confirmado, la API genera la contraseña nueva y se muestra una sola vez.
+  protected confirmarRestablecer(): void {
+    const alumno = this.porRestablecer();
+    if (!alumno || this.reiniciando()) return;
+
+    this.reiniciando.set(true);
+    this.servicio.restablecerContrasena(alumno.idAlumno).subscribe({
+      next: (respuesta) => {
+        this.reiniciando.set(false);
+        this.porRestablecer.set(null);
+        this.copiado.set(false);
+        this.nombreReinicio.set(`${alumno.nombre} ${alumno.apellido1}`);
+        this.reinicio.set(respuesta);
+      },
+      error: (e: HttpErrorResponse) => {
+        this.reiniciando.set(false);
+        this.porRestablecer.set(null);
+        this.aviso.set(this.textoError(e));
+      },
+    });
+  }
+
+  protected cerrarReinicio(): void {
+    this.reinicio.set(null);
+  }
+
+  protected async copiarReinicio(r: RestablecerContrasenaResponse): Promise<void> {
+    const texto = `Usuario: ${r.usuario}\nContraseña nueva: ${r.passwordTemporal}`;
     try {
       await navigator.clipboard.writeText(texto);
       this.copiado.set(true);

@@ -2,6 +2,7 @@ using System.Data.Common;
 using GestiAula.Application.Common.Interfaces;
 using GestiAula.Application.Features.ListarAlumnosPorGrupo;
 using GestiAula.Application.Features.RegistrarAlumno;
+using GestiAula.Application.Features.RestablecerContrasenaTutor;
 using GestiAula.Domain.Entities;
 using GestiAula.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -53,6 +54,19 @@ public class AlumnoRepository : IAlumnoRepository
 
         return alumnos;
     }
+
+    public Task<AlumnoCuenta?> ObtenerCuentaAsync(int idAlumno, CancellationToken ct) =>
+        _db.Alumnos
+            .AsNoTracking()
+            .Where(a => a.IdAlumno == idAlumno)
+            .Select(a => new AlumnoCuenta(a.IdGrupo, a.Expediente))
+            .FirstOrDefaultAsync(ct);
+
+    // Un solo UPDATE directo a la base: solo cambia el hash de esa cuenta.
+    public Task<int> ActualizarPasswordTutorAsync(int idAlumno, string passwordHash, CancellationToken ct) =>
+        _db.CuentasTutor
+            .Where(c => c.IdAlumno == idAlumno)
+            .ExecuteUpdateAsync(s => s.SetProperty(c => c.PasswordHash, passwordHash), ct);
 
     public async Task<ResultadoInscripcion> InscribirAsync(NuevaInscripcion datos, CancellationToken ct)
     {
