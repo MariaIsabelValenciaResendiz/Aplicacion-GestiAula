@@ -15,54 +15,48 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 32px;
+  padding: 14px 40px;
   border-bottom: 6px solid var(--color-primario);
 }
 
 .marca {
-  display: flex;
-  flex-direction: column;
+  margin: 0;
+  line-height: 0;
 }
 
 .logo {
-  margin: 0;
-  font-size: 34px;
-  color: var(--color-titulo);
-}
-
-.logo span {
-  color: var(--color-primario);
-}
-
-.lema {
-  margin: 0;
-  font-size: 11px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--color-titulo);
+  display: block;
+  height: 72px;
+  width: auto;
 }
 
 .datos {
   display: flex;
   align-items: center;
   gap: 32px;
+  font-size: 20px;
   font-weight: bold;
 }
 
 .dato {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+}
+
+.dato-usuario {
+  padding-left: 32px;
+  border-left: 2px solid var(--color-primario);
 }
 
 .icono-dato {
-  width: 36px;
-  height: 36px;
+  width: 46px;
+  height: 46px;
 }
 
 .avatar {
-  width: 40px;
-  height: 40px;
+  width: 52px;
+  height: 52px;
   color: var(--color-texto-campo);
 }
 
@@ -70,46 +64,69 @@
   flex: 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 48px 24px;
+  gap: 56px 24px;
   justify-items: center;
   align-content: start;
-  padding: 48px 64px;
+  padding: 56px 64px;
 }
 
 .tarjeta {
-  width: 150px;
-  height: 140px;
+  width: 210px;
+  height: 200px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 8px;
+  gap: 16px;
+  padding: 12px;
   border: 0;
+  border-radius: 14px;
   background: var(--color-tarjeta);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
-  font-size: 14px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
   text-align: center;
   cursor: pointer;
 }
 
 .tarjeta:hover {
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
 }
 
 .icono {
-  width: 56px;
-  height: 56px;
+  width: 88px;
+  height: 88px;
 }
 
-@media (max-width: 720px) {
+.hueco {
+  fill: var(--color-tarjeta);
+}
+
+@media (max-width: 900px) {
   .encabezado {
     flex-direction: column;
     align-items: flex-start;
+    padding: 12px 16px;
+  }
+
+  .datos {
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 17px;
+  }
+
+  .dato-usuario {
+    padding-left: 16px;
   }
 
   .opciones {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     padding: 32px 16px;
+  }
+
+  .tarjeta {
+    width: 100%;
+    max-width: 210px;
   }
 }
