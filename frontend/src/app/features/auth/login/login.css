@@ -4,52 +4,69 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: var(--color-fondo);
+  background: var(--color-fondo) url('/img/fondo-login.png') center / cover no-repeat;
 }
 
 .tarjeta {
   width: 100%;
-  max-width: 420px;
-  padding: 40px 32px;
-  background: var(--color-tarjeta);
+  max-width: 433px;
+  padding: 36px 32px 44px;
+  background: #f3f4f9;
+  border-radius: 24px;
   text-align: center;
 }
 
 .logo {
-  margin: 0 0 8px;
-  font-size: 32px;
-  color: var(--color-primario);
+  display: block;
+  width: 100%;
+  max-width: 330px;
+  height: auto;
+  margin: 0 auto 16px;
 }
 
 .bienvenido {
-  margin: 0 0 28px;
-  font-size: 24px;
+  margin: 0 0 32px;
+  font-size: 20px;
+  font-weight: 400;
   color: var(--color-titulo);
 }
 
 form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  align-items: center;
+  gap: 40px;
+}
+
+.campo {
+  position: relative;
+  width: 100%;
+  max-width: 290px;
+}
+
+.icono {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  transform: translateY(-50%);
+  color: var(--color-texto-campo);
+  pointer-events: none;
 }
 
 input {
   width: 100%;
-  padding: 12px 14px;
+  padding: 12px 48px;
   font-size: 16px;
-  border: 1px solid var(--color-texto-campo);
+  font-weight: 700;
+  text-align: center;
+  color: #333333;
+  background: #ffffff;
+  border: 0;
+  box-shadow: 4px 5px 6px rgba(0, 0, 0, 0.25);
 }
 
 input::placeholder {
   color: var(--color-texto-campo);
-}
-
-.campo-contrasena {
-  position: relative;
-}
-
-.campo-contrasena input {
-  padding-right: 48px;
 }
 
 .ojo {
@@ -58,6 +75,9 @@ input::placeholder {
   right: 0;
   width: 48px;
   height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 0;
   background: transparent;
   color: var(--color-texto-campo);
@@ -65,12 +85,25 @@ input::placeholder {
 }
 
 .boton {
-  padding: 12px;
+  position: relative;
+  width: 100%;
+  max-width: 268px;
+  margin-top: 4px;
+  padding: 12px 16px 12px 48px;
   font-size: 16px;
+  font-weight: 700;
   color: #ffffff;
   background: var(--color-primario);
   border: 0;
+  border-radius: 14px;
   cursor: pointer;
+}
+
+.icono-boton {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
 }
 
 .boton:disabled {
@@ -79,9 +112,9 @@ input::placeholder {
 }
 
 .mensaje {
-  margin: 0;
+  margin: -20px 0 0;
   font-size: 14px;
-  text-align: left;
+  text-align: center;
 }
 
 .error {
