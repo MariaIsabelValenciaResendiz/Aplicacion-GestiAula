@@ -2,7 +2,7 @@
   --color-fondo: #9fc7aa;
   --color-encabezado-tabla: #dfeaf5;
   --color-boton-cerrar-sesion: #f1646a;
-  --color-primario: #128f8b;
+  --color-primario: #0b6a66;
   --color-titulo: #07439b;
   --color-texto-campo: #b3b3b3;
   --color-tarjeta: #ffffff;
@@ -27,4 +27,12 @@ select,
 textarea {
   font-family: var(--fuente-base);
   border-radius: 0;
+}
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

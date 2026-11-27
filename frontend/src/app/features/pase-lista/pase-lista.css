@@ -1,7 +1,7 @@
 /* Colores propios de esta pantalla (los generales vienen de styles.css) */
 :host {
   --campo: #dac6ef;
-  --guardar: #128f8b;
+  --guardar: var(--color-primario);
   --limpiar: #8195ef;
   --cancelar: #ffd0d0;
   --azul-aviso: #c2cdff;
@@ -50,7 +50,7 @@ h1, h2 { margin: 0 0 16px; color: var(--color-titulo); font-size: 1.25rem; }
 .btn { padding: 12px; border: 0; border-radius: 0; font-weight: bold; cursor: pointer; }
 .btn:disabled { opacity: 0.6; cursor: default; }
 .guardar { background: var(--guardar); color: #fff; }
-.limpiar { background: var(--limpiar); color: #fff; }
+.limpiar { background: var(--limpiar); color: #000; }
 .cancelar { background: var(--cancelar); color: var(--color-error); }
 
 /* Tabla de la lista */
