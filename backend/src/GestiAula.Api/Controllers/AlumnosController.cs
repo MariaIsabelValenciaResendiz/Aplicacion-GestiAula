@@ -2,6 +2,7 @@ using GestiAula.Api.Auth;
 using GestiAula.Application.Features.ListarAlumnosPorGrupo;
 using GestiAula.Application.Features.ListarGruposDelProfesor;
 using GestiAula.Application.Features.RegistrarAlumno;
+using GestiAula.Application.Features.RestablecerContrasenaTutor;
 using GestiAula.Domain.Exceptions;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -48,6 +49,13 @@ public class AlumnosController : ControllerBase
             var resultado = await _mediator.Send(command with { IdProfesor = idProfesor }, ct);
             return StatusCode(StatusCodes.Status201Created, resultado);
         });
+
+    // POST api/alumnos/{alumnoId}/restablecer-contrasena -> contraseña nueva para el Tutor.
+    // Solo funciona con alumnos de los grupos del profesor. La contraseña se devuelve una sola vez.
+    [HttpPost("alumnos/{alumnoId:int}/restablecer-contrasena")]
+    public Task<IActionResult> RestablecerContrasena(int alumnoId, CancellationToken ct) =>
+        Ejecutar(async idProfesor =>
+            Ok(await _mediator.Send(new RestablecerContrasenaTutorCommand(idProfesor, alumnoId), ct)));
 
     // Identifica al profesor y traduce las excepciones de negocio a respuestas HTTP.
     private async Task<IActionResult> Ejecutar(Func<int, Task<IActionResult>> accion)
