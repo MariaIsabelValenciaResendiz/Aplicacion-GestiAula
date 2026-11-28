@@ -20,6 +20,14 @@ public interface ICicloRepository
 
     Task<bool> ExisteNombreAsync(string nombre, CancellationToken cancellationToken);
 
+    // Devuelve el nombre de un ciclo cuyas fechas se traslapan con el rango dado (o null si no hay).
+    // Un traslape incluye fechas idénticas. excluirId permite ignorar al ciclo que se está modificando.
+    Task<string?> BuscarCicloTraslapadoAsync(
+        DateTime fechaInicio,
+        DateTime fechaFin,
+        int excluirId,
+        CancellationToken cancellationToken);
+
     Task<bool> HayCicloEnCursoAsync(CancellationToken cancellationToken);
 
     // Guarda el ciclo y, si se pide, copia los grupos del ciclo anterior. Devuelve cuántos grupos copió.
