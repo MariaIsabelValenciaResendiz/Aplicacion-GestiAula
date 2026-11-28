@@ -31,6 +31,10 @@ public class IniciarCicloCommandHandler : IRequestHandler<IniciarCicloCommand, U
 
         ciclo.Estado = EstadoCiclo.EnCurso;
 
+        // Los alumnos del ciclo anterior suben de grado. Esa operación guarda en una transacción
+        // junto con el cambio de estado: o el ciclo inicia con sus alumnos, o no cambia nada.
+        await _ciclos.PromoverAlumnosAsync(ciclo.Id, cancellationToken);
+
         await _ciclos.GuardarCambiosAsync(cancellationToken);
 
         return Unit.Value;
