@@ -1,0 +1,221 @@
+<!-- View: solo pinta lo que prepara el ViewModel (docentes.ts) -->
+<main class="pantalla">
+
+  <!-- Tarjeta izquierda: registrar, modificar o dar de baja -->
+  <section class="tarjeta panel">
+    <h1>Docentes</h1>
+
+    <div class="pestanas" role="tablist">
+      <button type="button" role="tab" [class.activa]="modo() === 'registrar'"
+        [attr.aria-selected]="modo() === 'registrar'" (click)="cambiarModo('registrar')">Registrar</button>
+      <button type="button" role="tab" [class.activa]="modo() === 'modificar'"
+        [attr.aria-selected]="modo() === 'modificar'" (click)="cambiarModo('modificar')">Modificar</button>
+      <button type="button" role="tab" [class.activa]="modo() === 'baja'"
+        [attr.aria-selected]="modo() === 'baja'" (click)="cambiarModo('baja')">Dar de baja</button>
+    </div>
+
+    <!-- Buscar por expediente (Modificar y Dar de baja) -->
+    @if (modo() !== 'registrar') {
+      <form class="buscador" (ngSubmit)="buscar()" novalidate>
+        <label class="campo">
+          <span>Expediente:</span>
+          <input [formControl]="busqueda" placeholder="Expediente del docente" maxlength="20" />
+        </label>
+        <button type="submit" class="boton secundario" [disabled]="buscando()">
+          {{ buscando() ? 'Buscando…' : 'Buscar' }}
+        </button>
+      </form>
+    }
+
+    <!-- Formulario de datos (Registrar, o Modificar cuando ya se encontró al docente) -->
+    @if (modo() === 'registrar' || (modo() === 'modificar' && seleccionado())) {
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        @if (modo() === 'modificar' && seleccionado(); as d) {
+          <p class="expediente">
+            Expediente: <strong>{{ d.expediente }}</strong>
+            @if (!d.activo) { <span class="etiqueta inactivo">De baja</span> }
+          </p>
+        }
+
+        <label class="campo">
+          <span>Nombre(s):</span>
+          <input formControlName="nombre" placeholder="Ej. María Elena" maxlength="40" />
+          @if (mensaje('nombre'); as m) { <small class="err">{{ m }}</small> }
+        </label>
+
+        <label class="campo">
+          <span>Apellido Paterno:</span>
+          <input formControlName="apellidoPaterno" placeholder="Ej. Hernández" maxlength="25" />
+          @if (mensaje('apellidoPaterno'); as m) { <small class="err">{{ m }}</small> }
+        </label>
+
+        <label class="campo">
+          <span>Apellido Materno:</span>
+          <input formControlName="apellidoMaterno" placeholder="Ej. Ruiz" maxlength="25" />
+          @if (mensaje('apellidoMaterno'); as m) { <small class="err">{{ m }}</small> }
+        </label>
+
+        <label class="campo">
+          <span>CURP:</span>
+          <input formControlName="curp" placeholder="18 caracteres" maxlength="18" />
+          @if (mensaje('curp'); as m) { <small class="err">{{ m }}</small> }
+        </label>
+
+        <label class="campo">
+          <span>Fecha de nacimiento:</span>
+          <input type="date" formControlName="fechaNacimiento" [max]="fechaMaxima" />
+          @if (mensaje('fechaNacimiento'); as m) { <small class="err">{{ m }}</small> }
+        </label>
+
+        <label class="campo">
+          <span>Correo:</span>
+          <input type="email" formControlName="correo" placeholder="Ej. docente@escuela.mx" maxlength="45" />
+          @if (mensaje('correo'); as m) { <small class="err">{{ m }}</small> }
+        </label>
+
+        <label class="campo">
+          <span>Teléfono 1:</span>
+          <input type="tel" formControlName="telefono1" placeholder="10 dígitos" maxlength="10" />
+          @if (mensaje('telefono1'); as m) { <small class="err">{{ m }}</small> }
+        </label>
+
+        <label class="campo">
+          <span>Teléfono 2:</span>
+          <input type="tel" formControlName="telefono2" placeholder="Opcional" maxlength="10" />
+          @if (mensaje('telefono2'); as m) { <small class="err">{{ m }}</small> }
+        </label>
+
+        @if (modo() === 'registrar') {
+          <label class="campo">
+            <span>Contraseña:</span>
+            <input type="password" formControlName="contrasena" placeholder="De 8 a 72 caracteres"
+              maxlength="72" autocomplete="new-password" />
+            @if (mensaje('contrasena'); as m) { <small class="err">{{ m }}</small> }
+          </label>
+          <p class="nota">El expediente lo genera el sistema y será el usuario del docente.</p>
+        }
+
+        <div class="botones">
+          <button type="button" class="boton cancelar" (click)="cancelar()">Cancelar</button>
+          <button type="button" class="boton limpiar" (click)="limpiar()">Limpiar</button>
+          <button type="submit" class="boton guardar" [disabled]="guardando()">
+            {{ guardando() ? 'Guardando…' : 'Guardar' }}
+          </button>
+        </div>
+      </form>
+    }
+
+    <!-- Ficha del docente para darlo de baja -->
+    @if (modo() === 'baja' && seleccionado(); as d) {
+      <dl class="ficha">
+        <div><dt>Expediente</dt><dd>{{ d.expediente }}</dd></div>
+        <div><dt>Nombre</dt><dd>{{ nombreCompleto(d) }}</dd></div>
+        <div><dt>CURP</dt><dd>{{ d.curp }}</dd></div>
+        <div><dt>Correo</dt><dd>{{ d.correo }}</dd></div>
+        <div><dt>Teléfono</dt><dd>{{ d.telefono1 }}@if (d.telefono2) { · {{ d.telefono2 }} }</dd></div>
+        <div>
+          <dt>Estado</dt>
+          <dd>
+            <span class="etiqueta" [class.inactivo]="!d.activo">{{ d.activo ? 'Activo' : 'De baja' }}</span>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="botones">
+        <button type="button" class="boton cancelar" (click)="cancelar()">Cancelar</button>
+        @if (d.activo) {
+          <button type="button" class="boton baja" [disabled]="guardando()" (click)="confirmarBaja.set(true)">
+            {{ guardando() ? 'Guardando…' : 'Dar de baja' }}
+          </button>
+        }
+      </div>
+    }
+
+    @if (aviso(); as a) {
+      <p class="aviso" [class.aviso-error]="avisoEsError()" role="alert">{{ a }}</p>
+    }
+  </section>
+
+  <!-- Tarjeta derecha: lista de docentes -->
+  <section class="tarjeta lista">
+    <div class="encabezado-lista">
+      <h1>Docentes registrados</h1>
+      <label class="check">
+        <input #chk type="checkbox" [checked]="soloActivos()" (change)="cambiarSoloActivos(chk.checked)" />
+        Solo activos
+      </label>
+    </div>
+
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Expediente</th>
+          <th>Nombre</th>
+          <th>Correo</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (d of docentes(); track d.id) {
+          <tr [class.fila-inactiva]="!d.activo">
+            <td>{{ d.expediente }}</td>
+            <td>{{ nombreCompleto(d) }}</td>
+            <td>{{ d.correo }}</td>
+            <td><span class="etiqueta" [class.inactivo]="!d.activo">{{ d.activo ? 'Activo' : 'De baja' }}</span></td>
+            <td class="acciones-fila">
+              <button type="button" class="mini" (click)="elegir(d, 'modificar')">Modificar</button>
+              @if (d.activo) {
+                <button type="button" class="mini mini-baja" (click)="elegir(d, 'baja')">Baja</button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="vacio">No hay docentes registrados.</td></tr>
+        }
+      </tbody>
+    </table>
+
+    <p class="total">Total de docentes: <strong>{{ docentes().length }}</strong></p>
+  </section>
+</main>
+
+<!-- Ventana con el expediente generado (es el usuario del docente) -->
+@if (resultado(); as r) {
+  <div class="velo">
+    <div class="ventana" role="dialog" aria-modal="true" aria-labelledby="titulo-resultado">
+      <h2 id="titulo-resultado">Docente registrado</h2>
+      <p class="quien">{{ r.nombre }}</p>
+
+      <div class="credenciales">
+        <span>Usuario del docente (expediente)</span>
+        <strong>{{ r.expediente }}</strong>
+      </div>
+
+      <p class="nota">Entrega este expediente al docente: con él y la contraseña registrada entra al sistema.</p>
+
+      <div class="botones-ventana">
+        <button type="button" class="boton limpiar" (click)="copiar(r.expediente)">
+          {{ copiado() ? 'Copiado' : 'Copiar expediente' }}
+        </button>
+        <button type="button" class="boton guardar" (click)="cerrarResultado()">Entendido</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Ventana para confirmar la baja -->
+@if (confirmarBaja() && seleccionado(); as d) {
+  <div class="velo">
+    <div class="ventana" role="dialog" aria-modal="true" aria-labelledby="titulo-baja">
+      <h2 id="titulo-baja">¿Dar de baja al docente?</h2>
+      <p class="quien">{{ nombreCompleto(d) }} · {{ d.expediente }}</p>
+      <p class="nota">Sus grupos quedarán sin docente asignado.</p>
+
+      <div class="botones-ventana">
+        <button type="button" class="boton cancelar" (click)="confirmarBaja.set(false)">Cancelar</button>
+        <button type="button" class="boton baja" (click)="darDeBaja()">Dar de baja</button>
+      </div>
+    </div>
+  </div>
+}

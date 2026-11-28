@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GestiAula.Api/GestiAula.Api.csproj" />
+    <Project Path="src/GestiAula.Application/GestiAula.Application.csproj" />
+    <Project Path="src/GestiAula.Domain/GestiAula.Domain.csproj" />
+    <Project Path="src/GestiAula.Infrastructure/GestiAula.Infrastructure.csproj" />
+  </Folder>
+</Solution>

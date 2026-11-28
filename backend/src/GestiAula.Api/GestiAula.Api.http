@@ -1,0 +1,6 @@
+@GestiAula.Api_HostAddress = http://localhost:5281
+
+GET {{GestiAula.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,104 @@
+<div class="pagina">
+  <div class="franja"></div>
+
+  <header class="encabezado">
+    <h1 class="marca">
+      <img
+        class="logo"
+        src="/img/logo.png"
+        alt="GestiAula, gestión académica para primaria"
+      />
+    </h1>
+
+    <div class="datos">
+      <div class="dato">
+        <svg class="icono-dato" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+          <rect x="6" y="12" width="52" height="46" rx="5" />
+          <line x1="6" y1="26" x2="58" y2="26" />
+          <line x1="20" y1="5" x2="20" y2="18" stroke-linecap="round" />
+          <line x1="44" y1="5" x2="44" y2="18" stroke-linecap="round" />
+          <g fill="currentColor" stroke="none">
+            <rect x="14" y="32" width="6" height="5" />
+            <rect x="24" y="32" width="6" height="5" />
+            <rect x="34" y="32" width="6" height="5" />
+            <rect x="44" y="32" width="6" height="5" />
+            <rect x="14" y="42" width="6" height="5" />
+            <rect x="24" y="42" width="6" height="5" />
+            <rect x="34" y="42" width="6" height="5" />
+            <rect x="44" y="42" width="6" height="5" />
+          </g>
+        </svg>
+        <span>{{ fechaHoy }}</span>
+      </div>
+
+      <div class="dato dato-usuario">
+        <svg class="avatar" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+          <circle cx="32" cy="32" r="31" />
+          <circle cx="32" cy="25" r="10" fill="#ffffff" />
+          <path d="M12 52c3-9 11-14 20-14s17 5 20 14a30 30 0 0 1-40 0z" fill="#ffffff" />
+        </svg>
+        <span>Director {{ nombreDirector() }}</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="opciones">
+    @for (opcion of opciones; track opcion.id) {
+      <button type="button" class="tarjeta" (click)="abrir(opcion)">
+        @switch (opcion.icono) {
+          @case ('grupos') {
+            <svg class="icono" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <path d="M0 54v-6a10 10 0 0 1 10-10h4a17 17 0 0 0-4 11v5z" />
+              <path d="M64 54v-6a10 10 0 0 0-10-10h-4a17 17 0 0 1 4 11v5z" />
+              <circle cx="10" cy="27" r="6.5" />
+              <circle cx="54" cy="27" r="6.5" />
+              <circle cx="32" cy="20" r="10" />
+              <path d="M14 58v-6a15 15 0 0 1 15-15h6a15 15 0 0 1 15 15v6z" />
+            </svg>
+          }
+          @case ('busqueda') {
+            <svg class="icono" viewBox="0 0 64 64" fill="none" stroke="currentColor" aria-hidden="true">
+              <circle cx="27" cy="27" r="20" stroke-width="5" />
+              <circle cx="27" cy="27" r="14" stroke-width="2.5" />
+              <line x1="42" y1="42" x2="58" y2="58" stroke-width="8" stroke-linecap="round" />
+              <g fill="currentColor" stroke="none">
+                <circle cx="27" cy="22" r="5.5" />
+                <path d="M16.500 38a10.500 9 0 0 1 21 0z" />
+              </g>
+            </svg>
+          }
+          @case ('docentes') {
+            <svg class="icono" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="4" />
+              <circle cx="32" cy="23" r="6.500" />
+              <path d="M21 46v-3a10 10 0 0 1 10-10h2a10 10 0 0 1 10 10v3z" />
+              <circle cx="17" cy="31" r="4.500" />
+              <path d="M9 46v-2a8 8 0 0 1 8-8h1a12 12 0 0 0-4 9v1z" />
+              <circle cx="47" cy="31" r="4.500" />
+              <path d="M55 46v-2a8 8 0 0 0-8-8h-1a12 12 0 0 1 4 9v1z" />
+            </svg>
+          }
+          @case ('ciclo') {
+            <svg class="icono" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="9" stroke-dasharray="10.200 10.200" />
+              <circle cx="32" cy="32" r="21" />
+              <circle class="hueco" cx="32" cy="32" r="8" />
+            </svg>
+          }
+        }
+        <span>{{ opcion.etiqueta }}</span>
+      </button>
+    }
+
+    <button type="button" class="tarjeta" (click)="cerrarSesion()">
+      <svg class="icono" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M28 8H12v48h16" />
+        <line x1="26" y1="32" x2="56" y2="32" />
+        <path d="M45 20l12 12-12 12" />
+      </svg>
+      <span>Cerrar sesión</span>
+    </button>
+  </main>
+
+  <div class="franja"></div>
+</div>

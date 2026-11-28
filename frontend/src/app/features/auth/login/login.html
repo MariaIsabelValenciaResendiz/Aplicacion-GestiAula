@@ -1,0 +1,85 @@
+<main class="pantalla">
+  <section class="tarjeta">
+    <img
+      class="logo"
+      src="/Gestiaulalogo.png"
+      alt="GestiAula, gestión académica para primaria"
+    />
+    <h1 class="bienvenido">Bienvenido</h1>
+
+    <form (ngSubmit)="iniciarSesion()" novalidate>
+      <div class="campo">
+        <svg class="icono" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <circle cx="12" cy="12" r="11" fill="currentColor" />
+          <circle cx="12" cy="9.5" r="4" fill="#ffffff" />
+          <path d="M4.5 19.5c1.6-3.6 4.4-5.2 7.5-5.2s5.9 1.6 7.5 5.2A10.9 10.9 0 0 1 12 23c-2.9 0-5.5-1.2-7.5-3.5z" fill="#ffffff" />
+        </svg>
+        <input
+          type="text"
+          name="usuario"
+          aria-label="Usuario"
+          placeholder="Usuario"
+          autocomplete="username"
+          [(ngModel)]="usuario"
+        />
+      </div>
+
+      <div class="campo">
+        <svg class="icono" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            d="M7 10V7a5 5 0 0 1 10 0v3"
+          />
+          <rect x="4" y="10" width="16" height="12" rx="2" fill="currentColor" />
+          <circle cx="12" cy="15.5" r="1.6" fill="#ffffff" />
+          <rect x="11.2" y="16" width="1.6" height="3.4" fill="#ffffff" />
+        </svg>
+        <input
+          [type]="mostrarContrasena() ? 'text' : 'password'"
+          name="contrasena"
+          aria-label="Contraseña"
+          placeholder="Contraseña"
+          autocomplete="current-password"
+          [(ngModel)]="contrasena"
+        />
+        <button
+          type="button"
+          class="ojo"
+          (click)="alternarContrasena()"
+          [attr.aria-label]="mostrarContrasena() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+        >
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M12 5C7 5 2.7 8.1 1 12c1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6.4a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z"
+            />
+            @if (!mostrarContrasena()) {
+              <path d="M3 3L21 21" stroke="#f3f4f9" stroke-width="4" />
+              <path d="M3 3L21 21" stroke="currentColor" stroke-width="1.8" />
+            }
+          </svg>
+        </button>
+      </div>
+
+      @if (mensajeError()) {
+        <p class="mensaje error" role="alert">{{ mensajeError() }}</p>
+      }
+
+      <button type="submit" class="boton" [disabled]="cargando()">
+        <svg class="icono-boton" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5M3 12h11m0 0-4-4m4 4-4 4"
+          />
+        </svg>
+        <span>{{ cargando() ? 'Ingresando...' : 'Iniciar sesión' }}</span>
+      </button>
+    </form>
+  </section>
+</main>
