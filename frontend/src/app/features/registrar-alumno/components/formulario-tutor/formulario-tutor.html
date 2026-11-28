@@ -1,0 +1,65 @@
+<form class="tutor" [formGroup]="formulario()" (ngSubmit)="alGuardar()" novalidate>
+  <header class="encabezado">
+    <h2>Registro de tutor</h2>
+    <p>Registre los datos de la persona responsable del alumno</p>
+  </header>
+
+  <h3>Datos del tutor</h3>
+
+  <div class="columnas">
+    <div class="columna">
+      <label class="campo">
+        <span>Nombre(s):</span>
+        <input formControlName="nombre" placeholder="Ej. Juan Manuel" maxlength="40" />
+        @if (mensaje('nombre'); as m) { <small class="err">{{ m }}</small> }
+      </label>
+
+      <label class="campo">
+        <span>Apellido Paterno:</span>
+        <input formControlName="apellido1" placeholder="Ej. López" maxlength="25" />
+        @if (mensaje('apellido1'); as m) { <small class="err">{{ m }}</small> }
+      </label>
+
+      <label class="campo">
+        <span>Apellido Materno:</span>
+        <input formControlName="apellido2" placeholder="Ej. García" maxlength="25" />
+        @if (mensaje('apellido2'); as m) { <small class="err">{{ m }}</small> }
+      </label>
+    </div>
+
+    <div class="columna">
+      <label class="campo">
+        <span>CURP:</span>
+        <input formControlName="curp" placeholder="18 dígitos" maxlength="18" />
+        @if (mensaje('curp'); as m) { <small class="err">{{ m }}</small> }
+      </label>
+
+      <label class="campo">
+        <span>Teléfono 1:</span>
+        <input formControlName="telefono1" placeholder="10 dígitos" maxlength="10" inputmode="numeric" />
+        @if (mensaje('telefono1'); as m) { <small class="err">{{ m }}</small> }
+      </label>
+
+      <label class="campo">
+        <span>Teléfono 2 (opcional):</span>
+        <input formControlName="telefono2" placeholder="10 dígitos" maxlength="10" inputmode="numeric" />
+        @if (mensaje('telefono2'); as m) { <small class="err">{{ m }}</small> }
+      </label>
+
+      <label class="campo">
+        <span>Dirección:</span>
+        <textarea
+          formControlName="direccion"
+          rows="3"
+          maxlength="200"
+          placeholder="Calle, número de casa, colonia, localidad y municipio, máx. 200 caracteres"></textarea>
+        @if (mensaje('direccion'); as m) { <small class="err">{{ m }}</small> }
+      </label>
+    </div>
+  </div>
+
+  <div class="botones">
+    <button type="submit" class="boton guardar">Guardar</button>
+    <button type="button" class="boton cancelar" (click)="cancelar.emit()">Cancelar</button>
+  </div>
+</form>

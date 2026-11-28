@@ -1,0 +1,128 @@
+<!-- View: solo pinta lo que prepara el ViewModel (calificaciones.ts) -->
+<div class="pantalla">
+
+  <!-- Filtros del reporte -->
+  <form class="tarjeta filtros" [formGroup]="form" (ngSubmit)="generar()" novalidate>
+    <h1>Calificaciones</h1>
+
+    <div class="rejilla-filtros">
+      <label class="campo">
+        <span>Grado</span>
+        <select formControlName="grado">
+          <option value="" disabled>Selecciona</option>
+          @for (g of grados(); track g) {
+            <option [value]="g">{{ g }}°</option>
+          }
+        </select>
+        @if (mensaje('grado'); as m) { <small class="err">{{ m }}</small> }
+      </label>
+
+      <label class="campo">
+        <span>Grupo</span>
+        <select formControlName="idGrupo">
+          <option [ngValue]="0" disabled>Selecciona</option>
+          @for (g of gruposDelGrado(); track g.idGrupo) {
+            <option [ngValue]="g.idGrupo">{{ g.nombre }}</option>
+          }
+        </select>
+        @if (mensaje('idGrupo'); as m) { <small class="err">{{ m }}</small> }
+      </label>
+
+      <label class="campo">
+        <span>Materia</span>
+        <select formControlName="idAsignatura">
+          <option [ngValue]="0" disabled>Selecciona</option>
+          @for (a of asignaturas(); track a.idAsig) {
+            <option [ngValue]="a.idAsig">{{ a.nombre }}</option>
+          }
+        </select>
+        @if (mensaje('idAsignatura'); as m) { <small class="err">{{ m }}</small> }
+      </label>
+
+      <label class="campo">
+        <span>Periodo</span>
+        <select formControlName="periodo">
+          @for (p of periodos; track p.valor) {
+            <option [ngValue]="p.valor">{{ p.texto }}</option>
+          }
+        </select>
+      </label>
+
+      <button type="submit" class="btn generar" [disabled]="cargando()">
+        {{ cargando() ? 'Generando…' : 'Generar reporte' }}
+      </button>
+    </div>
+
+    @if (aviso(); as a) {
+      <p class="aviso">{{ a }}</p>
+    }
+  </form>
+
+  @if (reporte(); as r) {
+    <!-- Tabla de calificaciones con buscador -->
+    <section class="tarjeta reporte">
+      <div class="barra">
+        <p class="materia">
+          Materia: <strong>{{ r.materia }}</strong> · {{ r.periodo }}
+          <span class="pesos">(Actividades {{ r.pctActividades }}% · Exámenes {{ r.pctExamenes }}% · Asistencia {{ r.pctAsistencia }}%)</span>
+        </p>
+        <label class="buscador">
+          <span>Buscar alumno</span>
+          <input type="search" placeholder="Nombre del alumno" [value]="busqueda()"
+                 (input)="buscar($any($event.target).value)" />
+        </label>
+      </div>
+
+      <div class="tabla-scroll">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th class="izq">Nombre</th>
+              @for (c of r.actividades; track $index) {
+                <th [title]="c.nombre + ' (' + fechaCorta(c.fecha) + ')'">Act. {{ $index + 1 }}</th>
+              }
+              <th>Prom. actividades</th>
+              @for (c of r.examenes; track $index) {
+                <th [title]="c.nombre + ' (' + fechaCorta(c.fecha) + ')'">Ex. {{ $index + 1 }}</th>
+              }
+              <th>Prom. exámenes</th>
+              <th>% Asistencia</th>
+              <th>Calificación final</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (f of filas(); track f.idAlumno) {
+              <tr>
+                <td>{{ f.numeroLista }}</td>
+                <td class="izq">{{ f.nombre }}</td>
+                @for (n of f.notasActividades; track $index) { <td>{{ num(n) }}</td> }
+                <td class="prom">{{ num(f.promedioActividades) }}</td>
+                @for (n of f.notasExamenes; track $index) { <td>{{ num(n) }}</td> }
+                <td class="prom">{{ num(f.promedioExamenes) }}</td>
+                <td>{{ f.porcentajeAsistencia === null ? '—' : num(f.porcentajeAsistencia) + '%' }}</td>
+                <td class="final" [class.reprobado]="!f.aprobado">{{ num(f.calificacionFinal) }}</td>
+              </tr>
+            } @empty {
+              <tr><td [attr.colspan]="6 + r.actividades.length + r.examenes.length" class="vacio">
+                {{ r.filas.length === 0 ? 'Este grupo aún no tiene alumnos.' : 'Ningún alumno coincide con la búsqueda.' }}
+              </td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tarjetas de resumen del grupo -->
+    <section class="resumen">
+      <div class="dato"><span>Promedio grupal</span><strong>{{ num(r.resumen.promedioGrupal) }}</strong></div>
+      <div class="dato"><span>Mejor promedio</span><strong>{{ num(r.resumen.mejorPromedio) }}</strong></div>
+      <div class="dato"><span>Alumnos aprobados</span><strong>{{ r.resumen.alumnosAprobados }} de {{ r.resumen.totalAlumnos }}</strong></div>
+      <div class="dato"><span>Asistencia promedio</span><strong>{{ r.resumen.asistenciaPromedio === null ? '—' : num(r.resumen.asistenciaPromedio) + '%' }}</strong></div>
+    </section>
+  }
+
+  <div class="pie">
+    <button type="button" class="btn regresar" (click)="regresar()">Regresar al inicio</button>
+  </div>
+</div>

@@ -1,0 +1,214 @@
+.pantalla {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  font-family: var(--fuente-base);
+}
+
+.estado {
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.estado-error {
+  text-align: center;
+}
+
+.estado-error p {
+  color: var(--color-error);
+  margin-top: 0;
+}
+
+/* Barra superior con los datos del alumno */
+.barra-alumno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 16px 24px;
+  background: var(--color-tarjeta);
+  border-radius: 40px;
+}
+
+.dato {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.dato img {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* Tres tarjetas con tablas, una al lado de la otra */
+.tablas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.tarjeta {
+  background: var(--color-tarjeta);
+  padding: 16px;
+  border-radius: 0;
+}
+
+.tarjeta header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-titulo);
+  margin-bottom: 12px;
+}
+
+.tarjeta header svg {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.tarjeta h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-fondo);
+}
+
+th {
+  background: var(--color-encabezado-tabla);
+  color: var(--color-titulo);
+}
+
+td.vacio {
+  text-align: center;
+  padding: 24px 8px;
+  font-style: italic;
+}
+
+/* Promedio general */
+.promedio {
+  align-self: center;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 48px;
+  background: var(--color-tarjeta);
+  border-radius: 0;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.promedio span {
+  color: var(--color-titulo);
+}
+
+.boton {
+  background: var(--color-primario);
+  color: var(--color-tarjeta);
+  border: 0;
+  border-radius: 0;
+  padding: 10px 20px;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 1000px) {
+  .tablas {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Fila inferior: Promedio a la izquierda y botón de cerrar sesión a la derecha */
+.fila-final {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.boton-cerrar-sesion {
+  padding: 14px 32px;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-boton-cerrar-sesion);
+  color: #000;
+  font-family: var(--fuente-base);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.boton-cerrar-sesion:hover,
+.boton-cerrar-sesion:focus-visible {
+  filter: brightness(0.95);
+}
+
+/* Fondo verde del diseño, solo para esta pantalla. */
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-fondo);
+  border-top: 56px solid var(--color-primario);
+  border-bottom: 56px solid var(--color-primario);
+}
+
+/* Encabezado: logo, fecha y nombre del tutor (ocupa todo el ancho, con línea turquesa abajo) */
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: -24px -24px 0;
+  padding: 12px 24px;
+  background: var(--color-fondo);
+  border-bottom: 6px solid var(--color-primario);
+}
+
+.encabezado .logo {
+  height: 64px;
+  width: auto;
+}
+
+.encabezado-datos {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.fecha,
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #000;
+}
+
+.fecha img,
+.usuario img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.usuario {
+  padding-left: 32px;
+  border-left: 1px solid #333;
+}

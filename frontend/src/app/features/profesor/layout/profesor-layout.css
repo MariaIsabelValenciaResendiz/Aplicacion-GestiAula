@@ -1,0 +1,44 @@
+/* Marco del Profesor: usa las variables de color de styles.css y esquinas rectas */
+.marco {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-fondo);
+}
+
+.franja { height: 48px; background: var(--color-primario); flex: none; }
+.linea { height: 10px; background: var(--color-primario); flex: none; }
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100px;
+  padding: 0 28px;
+  flex: none;
+}
+
+.logo { height: 64px; width: auto; display: block; }
+
+.derecha { display: flex; align-items: center; gap: 22px; }
+
+.fecha {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1.3rem;
+  color: #000;
+}
+
+/* Reserva el lugar del usuario para que el encabezado no cambie de tamaño después */
+.usuario-reservado { min-width: 180px; }
+
+.contenido { flex: 1; padding: 24px 40px; position: relative; }
+
+@media (max-width: 700px) {
+  .encabezado { padding: 0 14px; }
+  .logo { height: 44px; }
+  .fecha { font-size: 1rem; }
+  .usuario-reservado { display: none; }
+  .contenido { padding: 16px; }
+}
