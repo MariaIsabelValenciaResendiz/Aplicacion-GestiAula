@@ -28,5 +28,11 @@ public interface ICicloRepository
         bool copiarGruposDelCicloAnterior,
         CancellationToken cancellationToken);
 
+    // Sube de grado a los alumnos del ciclo anterior: el de 1° A pasa al 2° A de este ciclo, y así
+    // hasta 5°. Si el grupo de destino no existe en este ciclo, lo crea. Los de 6° no pasan a ningún
+    // grupo (egresan). Todo ocurre en una transacción (junto con los cambios pendientes del ciclo):
+    // o se guarda completo o no se guarda nada. Devuelve cuántos alumnos movió.
+    Task<int> PromoverAlumnosAsync(int cicloId, CancellationToken cancellationToken);
+
     Task GuardarCambiosAsync(CancellationToken cancellationToken);
 }
