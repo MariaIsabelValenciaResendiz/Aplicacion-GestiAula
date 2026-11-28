@@ -25,6 +25,19 @@ public class CrearCicloCommandHandler : IRequestHandler<CrearCicloCommand, Ciclo
             throw new ConflictoException($"Ya existe el ciclo escolar {nombre}.");
         }
 
+        // Las fechas no pueden coincidir ni traslaparse con las de otro ciclo.
+        var traslapado = await _ciclos.BuscarCicloTraslapadoAsync(
+            request.FechaInicio,
+            request.FechaFin,
+            0,
+            cancellationToken);
+
+        if (traslapado is not null)
+        {
+            throw new ConflictoException(
+                $"Las fechas se traslapan con las del ciclo {traslapado}. Cada ciclo debe tener fechas propias.");
+        }
+
         var ciclo = new CicloEscolar
         {
             Nombre = nombre,

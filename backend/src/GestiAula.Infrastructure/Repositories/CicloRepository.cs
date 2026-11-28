@@ -70,6 +70,28 @@ public class CicloRepository : ICicloRepository
             .AnyAsync(c => c.Nombre == nombre, cancellationToken);
     }
 
+    public Task<string?> BuscarCicloTraslapadoAsync(
+        DateTime fechaInicio,
+        DateTime fechaFin,
+        int excluirId,
+        CancellationToken cancellationToken)
+    {
+        var inicio = fechaInicio.Date;
+        var fin = fechaFin.Date;
+
+        // Dos rangos se traslapan cuando cada uno empieza antes de que el otro termine.
+        return _contexto.CiclosEscolares
+            .AsNoTracking()
+            .Where(c => c.Id != excluirId
+                && c.FechaInicio != null
+                && c.FechaFin != null
+                && c.FechaInicio <= fin
+                && c.FechaFin >= inicio)
+            .OrderBy(c => c.FechaInicio)
+            .Select(c => c.Nombre)
+            .FirstOrDefaultAsync(cancellationToken);
+    }
+
     public Task<bool> HayCicloEnCursoAsync(CancellationToken cancellationToken)
     {
         return _contexto.CiclosEscolares
