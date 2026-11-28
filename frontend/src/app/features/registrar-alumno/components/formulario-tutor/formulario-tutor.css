@@ -1,0 +1,56 @@
+/* Las variables de color (--campo-fondo, --boton-guardar...) las define el componente padre. */
+.tutor {
+  background: var(--color-tarjeta);
+  padding: 20px 24px;
+  min-width: min(760px, 92vw);
+}
+
+.encabezado { text-align: center; margin-bottom: 8px; }
+.encabezado h2 { margin: 0; color: var(--color-titulo); }
+.encabezado p { margin: 4px 0 0; }
+
+h3 { margin: 12px 0; color: var(--color-titulo); }
+
+.columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+.campo { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 2px solid transparent;
+  border-radius: 0;
+  background: var(--campo-fondo);
+  font-family: var(--fuente-base);
+  font-size: 1rem;
+  resize: none;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder { color: var(--campo-guia); font-style: italic; }
+
+.campo input:focus,
+.campo textarea:focus { outline: none; border-color: var(--color-titulo); }
+
+.campo input.ng-invalid.ng-touched,
+.campo textarea.ng-invalid.ng-touched { border-color: var(--error); }
+
+.err { color: var(--error); font-size: 0.85rem; }
+
+.botones { display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px; }
+
+.boton {
+  min-width: 140px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--fuente-base);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.guardar { background: var(--boton-guardar); }
+.cancelar { background: var(--boton-cancelar); }
+
+@media (max-width: 800px) { .columnas { grid-template-columns: 1fr; } }

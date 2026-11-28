@@ -1,0 +1,103 @@
+<!-- View: solo pinta lo que prepara el ViewModel (informacion-grupos.ts) -->
+<main class="pantalla">
+
+  <!-- Encabezado con las listas en cascada: Ciclo → Grupo -->
+  <section class="tarjeta filtros" [formGroup]="form">
+    <h1>Información de grupos</h1>
+
+    <div class="selectores">
+      <label class="campo">
+        <span>Ciclo:</span>
+        <select formControlName="cicloId">
+          <option [ngValue]="0" disabled>Selecciona un ciclo</option>
+          @for (c of ciclos(); track c.id) {
+            <option [ngValue]="c.id">{{ c.nombre }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="campo">
+        <span>Grupo:</span>
+        <select formControlName="grupoId">
+          <option [ngValue]="0" disabled>
+            {{ cargandoGrupos() ? 'Cargando grupos…' : (form.controls.cicloId.value && !grupos().length ? 'Este ciclo no tiene grupos' : 'Selecciona un grupo') }}
+          </option>
+          @for (g of grupos(); track g.id) {
+            <option [ngValue]="g.id">{{ etiquetaGrupo(g) }}</option>
+          }
+        </select>
+      </label>
+
+      <button type="button" class="boton cancelar" (click)="regresar()">Regresar</button>
+    </div>
+
+    @if (aviso(); as a) {
+      <p class="aviso aviso-error" role="alert">{{ a }}</p>
+    }
+  </section>
+
+  <!-- Tabla de calificaciones del grupo elegido -->
+  <section class="tarjeta resultado">
+    @if (cargandoInformacion()) {
+      <p class="vacio">Cargando información del grupo…</p>
+    } @else if (informacion(); as info) {
+      <h2>{{ info.grupo }} · Ciclo {{ info.ciclo }}</h2>
+
+      @if (sinDatos()) {
+        <p class="vacio">
+          Sin datos:
+          @if (!info.materias.length && !info.alumnos.length) {
+            este grupo todavía no tiene materias ni alumnos.
+          } @else if (!info.materias.length) {
+            este grupo todavía no tiene materias registradas.
+          } @else {
+            este grupo todavía no tiene alumnos inscritos.
+          }
+        </p>
+      } @else {
+        <div class="desplazable">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th rowspan="2" class="col-lista">No.</th>
+                <th rowspan="2" class="col-nombre">Alumno</th>
+                @for (m of materias(); track m.idAsignatura) {
+                  <th [attr.colspan]="bimestres.length" class="materia">{{ m.nombre }}</th>
+                }
+              </tr>
+              <tr>
+                @for (m of materias(); track m.idAsignatura) {
+                  @for (b of bimestres; track b; let primero = $first) {
+                    <th class="bimestre" [class.inicio-materia]="primero">{{ b }}</th>
+                  }
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (f of filas(); track f.idAlumno) {
+                <tr>
+                  <td class="col-lista">{{ f.numeroLista }}</td>
+                  <td class="col-nombre">{{ f.nombre }}</td>
+                  @for (calificaciones of f.materias; track $index) {
+                    @for (v of calificaciones; track $index; let primero = $first) {
+                      <td class="calificacion" [class.inicio-materia]="primero" [class.sin-calificacion]="v === null">
+                        {{ mostrar(v) }}
+                      </td>
+                    }
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+                @if (!materias().length) {
+          <p class="vacio">Este grupo todavía no tiene materias registradas.</p>
+        }
+        <p class="total">Total de alumnos: <strong>{{ filas().length }}</strong></p>
+      }
+    } @else {
+
+      <p class="vacio">Elige un ciclo y un grupo para ver su información.</p>
+    }
+  </section>
+</main>

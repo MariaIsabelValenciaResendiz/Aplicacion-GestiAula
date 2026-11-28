@@ -1,0 +1,162 @@
+/* Colores que el diseño necesita y que todavía no están en styles.css (los mismos de Registrar alumno).
+   Si la líder los sube a styles.css, solo se borran de aquí. */
+:host {
+  --campo-fondo: #dac6ef;
+  --campo-guia: #6d6d6d;
+  --boton-guardar: #60bc54;
+  --boton-limpiar: #8195ef;
+  --boton-cancelar: #b0b0b0;
+  --boton-finalizar: #e57373;
+  --aviso-fondo: #c2cdff;
+  --error: #c62828;
+  --icono-vacante: #d98200;
+  --sombra: rgba(0, 0, 0, 0.3);
+  --velo-fondo: rgba(0, 0, 0, 0.45);
+
+  display: block;
+  min-height: 100vh;
+  padding: 24px 40px;
+  background: var(--color-fondo);
+  font-family: var(--fuente-base);
+}
+
+.pantalla {
+  display: grid;
+  grid-template-columns: minmax(400px, 1fr) minmax(440px, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.tarjeta {
+  background: var(--color-tarjeta);
+  padding: 18px 22px;
+  box-shadow: 4px 4px 8px var(--sombra);
+}
+
+h1, h2 { margin: 0; color: var(--color-titulo); }
+h1 { font-size: 1.6rem; text-align: center; margin-bottom: 14px; }
+
+/* Filtros */
+.filtros { display: flex; gap: 12px; margin-bottom: 12px; }
+.filtros input,
+.filtros select {
+  padding: 8px 10px;
+  border: 2px solid transparent;
+  background: var(--campo-fondo);
+  font-family: var(--fuente-base);
+  font-size: 1rem;
+}
+.filtros input { flex: 1; }
+.filtros input::placeholder { color: var(--campo-guia); font-style: italic; }
+.filtros input:focus,
+.filtros select:focus { outline: none; border-color: var(--color-titulo); }
+
+/* Tabla */
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla th, .tabla td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #e6e6e6; }
+.tabla th { font-size: 0.9rem; }
+.fila { cursor: pointer; }
+.fila:hover, .fila:focus { background: var(--aviso-fondo); outline: none; }
+.fila.elegida { background: var(--campo-fondo); }
+.vacio { text-align: center; padding: 18px 0; }
+
+/* Etiquetas de estado */
+.etiqueta { display: inline-block; padding: 2px 8px; font-size: 0.85rem; }
+.etiqueta.PorIniciar { background: var(--aviso-fondo); }
+.etiqueta.EnCurso { background: var(--boton-guardar); }
+.etiqueta.Finalizado { background: var(--boton-cancelar); }
+
+/* Panel derecho */
+.encabezado-panel { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 14px; }
+.encabezado-panel h1 { margin: 0; }
+
+.campo { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 3px 12px; margin-bottom: 10px; }
+.campo input,
+.campo textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 2px solid transparent;
+  background: var(--campo-fondo);
+  font-family: var(--fuente-base);
+  font-size: 1rem;
+  resize: vertical;
+}
+.campo input::placeholder,
+.campo textarea::placeholder { color: var(--campo-guia); font-style: italic; }
+.campo input:focus,
+.campo textarea:focus { outline: none; border-color: var(--color-titulo); }
+.campo input:disabled,
+.campo textarea:disabled { opacity: 0.7; cursor: not-allowed; }
+.campo input.ng-invalid.ng-touched,
+.campo textarea.ng-invalid.ng-touched { border-color: var(--error); }
+.err { color: var(--error); font-size: 0.85rem; }
+.campo .err { grid-column: 2; }
+
+.check { display: flex; align-items: center; gap: 8px; margin: 6px 0 4px; cursor: pointer; }
+.nota { margin: 8px 0; font-size: 0.92rem; }
+
+/* Botones */
+.botones { display: flex; gap: 12px; margin-top: 14px; }
+.botones .boton { flex: 1; }
+.acciones-estado { padding-top: 14px; border-top: 1px solid #e6e6e6; }
+
+.boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 0;
+  font-family: var(--fuente-base);
+  font-size: 1.05rem;
+  cursor: pointer;
+  box-shadow: 2px 3px 6px var(--sombra);
+}
+.boton:disabled { opacity: 0.6; cursor: wait; }
+.guardar, .iniciar { background: var(--boton-guardar); }
+.limpiar { background: var(--boton-limpiar); }
+.cancelar { background: var(--boton-cancelar); }
+.finalizar { background: var(--boton-finalizar); }
+
+.aviso { margin: 14px 0 0; padding: 10px 12px; background: var(--aviso-fondo); border-left: 4px solid var(--color-titulo); font-size: 0.92rem; }
+.aviso.aviso-error { background: var(--color-tarjeta); border-left-color: var(--error); color: var(--error); }
+
+/* Asignación de docentes por grupo */
+.asignacion { margin-top: 18px; padding-top: 14px; border-top: 1px solid #e6e6e6; }
+.asignacion h2 { font-size: 1.25rem; text-align: center; margin-bottom: 10px; }
+.vacante { display: inline-flex; align-items: center; gap: 6px; color: var(--icono-vacante); font-weight: bold; }
+.celda-asignar { display: flex; gap: 8px; align-items: center; }
+.celda-asignar select {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 2px solid transparent;
+  background: var(--campo-fondo);
+  font-family: var(--fuente-base);
+  font-size: 0.95rem;
+}
+.celda-asignar select:focus { outline: none; border-color: var(--color-titulo); }
+.palomita {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: var(--boton-guardar);
+  cursor: pointer;
+  box-shadow: 2px 3px 6px var(--sombra);
+}
+.palomita:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+
+/* Ventana de confirmación */
+.velo { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 16px; background: var(--velo-fondo); overflow: auto; }
+.ventana { width: min(480px, 100%); padding: 28px; background: var(--color-tarjeta); box-shadow: 0 10px 30px var(--sombra); }
+.ventana h2 { text-align: center; }
+.ventana .nota { text-align: center; margin: 14px 0 18px; }
+.botones-ventana { display: flex; gap: 12px; }
+.botones-ventana .boton { flex: 1; }
+
+@media (max-width: 1100px) {
+  .pantalla { grid-template-columns: 1fr; }
+}

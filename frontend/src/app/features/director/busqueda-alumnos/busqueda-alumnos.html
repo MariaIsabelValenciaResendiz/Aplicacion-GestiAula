@@ -1,0 +1,108 @@
+<!-- View: solo pinta lo que prepara el ViewModel (busqueda-alumnos.ts) -->
+<main class="pantalla">
+  <h1>Búsqueda de alumnos</h1>
+
+  @if (aviso(); as a) {
+    <p class="aviso aviso-error" role="alert">{{ a }}</p>
+  }
+
+  <div class="contenido">
+
+    <!-- Izquierda: buscador y resultados -->
+    <section class="tarjeta lista">
+      <label class="campo">
+        <span>Buscar:</span>
+        <input type="search" [formControl]="busqueda" placeholder="Nombre, apellidos o expediente" maxlength="100" />
+      </label>
+
+      @if (buscando()) {
+        <p class="vacio">Buscando…</p>
+      } @else {
+        <ul class="resultados">
+          @for (r of resultados(); track r.idAlumno) {
+            <li>
+              <button type="button" class="alumno" [class.activo]="r.idAlumno === seleccionadoId()" (click)="seleccionar(r)">
+                <strong>{{ r.nombre }}</strong>
+                <span>{{ r.expediente }} · {{ r.grupo }}@if (r.ciclo) { · {{ r.ciclo }} }</span>
+              </button>
+            </li>
+          } @empty {
+            <li class="vacio">No se encontraron alumnos.</li>
+          }
+        </ul>
+        <p class="total">Resultados: <strong>{{ resultados().length }}</strong></p>
+      }
+
+      <button type="button" class="boton cancelar" (click)="regresar()">Regresar</button>
+    </section>
+
+    <!-- Derecha: información del alumno elegido -->
+    <section class="tarjeta detalle">
+      @if (cargandoDetalle()) {
+        <p class="vacio">Cargando información del alumno…</p>
+      } @else if (detalle(); as d) {
+        <h2>{{ d.nombre }}</h2>
+
+        <dl class="datos">
+          <dt>Expediente</dt><dd>{{ d.expediente }}</dd>
+          <dt>CURP</dt><dd>{{ d.curp }}</dd>
+          <dt>Fecha de nacimiento</dt><dd>{{ fecha(d.fechaNacimiento) }}</dd>
+          <dt>Dirección</dt><dd>{{ d.direccion }}</dd>
+          <dt>Grupo</dt><dd>{{ d.grupo }}@if (d.ciclo) { · Ciclo {{ d.ciclo }} }</dd>
+          <dt>Número de lista</dt><dd>{{ d.numeroLista || '—' }}</dd>
+          <dt>Profesor</dt><dd>{{ d.profesor ?? 'Sin docente asignado' }}</dd>
+        </dl>
+
+        <h3>Actividades</h3>
+        @if (d.actividades.length) {
+          <div class="desplazable">
+            <table class="tabla">
+              <thead><tr><th>Materia</th><th>Actividad</th><th>Fecha</th><th class="numero">Calificación</th></tr></thead>
+              <tbody>
+                @for (t of d.actividades; track $index) {
+                  <tr><td>{{ t.asignatura }}</td><td>{{ t.nombre }}</td><td>{{ fecha(t.fecha) }}</td><td class="numero">{{ t.calificacion }}</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="sin-registros">Sin actividades registradas.</p>
+        }
+
+        <h3>Exámenes</h3>
+        @if (d.examenes.length) {
+          <div class="desplazable">
+            <table class="tabla">
+              <thead><tr><th>Materia</th><th>Examen</th><th>Fecha</th><th class="numero">Calificación</th></tr></thead>
+              <tbody>
+                @for (t of d.examenes; track $index) {
+                  <tr><td>{{ t.asignatura }}</td><td>{{ t.nombre }}</td><td>{{ fecha(t.fecha) }}</td><td class="numero">{{ t.calificacion }}</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="sin-registros">Sin exámenes registrados.</p>
+        }
+
+        <h3>Asistencias por mes</h3>
+        @if (d.asistenciasPorMes.length) {
+          <div class="desplazable">
+            <table class="tabla">
+              <thead><tr><th>Mes</th><th class="numero">Presentes</th><th class="numero">Faltas</th><th class="numero">Retardos</th></tr></thead>
+              <tbody>
+                @for (m of d.asistenciasPorMes; track m.anio * 100 + m.mes) {
+                  <tr><td>{{ m.etiqueta }}</td><td class="numero">{{ m.presentes }}</td><td class="numero">{{ m.faltas }}</td><td class="numero">{{ m.retardos }}</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="sin-registros">Sin asistencias registradas.</p>
+        }
+      } @else {
+        <p class="vacio">Elige un alumno de la lista para ver su información.</p>
+      }
+    </section>
+  </div>
+</main>
