@@ -18,7 +18,7 @@ if (opcionesJwt.Clave.Length < 32)
         "La clave Jwt:Clave debe tener al menos 32 caracteres. Guárdala con user-secrets.");
 }
 
-// Servicios: todo lo que se registra va antes de builder.Build()
+// Servicios: todo lque se registra va antes de builder.Build()
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
@@ -118,10 +118,13 @@ builder.Services.AddAuthorizationBuilder()
         .RequireAuthenticatedUser()
         .Build());
 
+var origenesPermitidos = builder.Configuration.GetSection("Cors:Origenes").Get<string[]>()
+    ?? new[] { "http://localhost:4200" };
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(PoliticaFrontend, policy =>
-        policy.WithOrigins("http://localhost:4200")
+        policy.WithOrigins(origenesPermitidos)
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
