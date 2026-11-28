@@ -130,6 +130,139 @@ public class CicloRepository : ICicloRepository
         return gruposCopiados;
     }
 
+    public async Task<int> PromoverAlumnosAsync(int cicloId, CancellationToken cancellationToken)
+    {
+        var nombre = await _contexto.CiclosEscolares
+            .AsNoTracking()
+            .Where(c => c.Id == cicloId)
+            .Select(c => c.Nombre)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (nombre is null)
+        {
+            return 0;
+        }
+
+        // El ciclo anterior es el de nombre inmediatamente menor, igual que al copiar los grupos.
+        var ciclos = await _contexto.CiclosEscolares
+            .AsNoTracking()
+            .Select(c => new { c.Id, c.Nombre })
+            .ToListAsync(cancellationToken);
+
+        var anterior = ciclos
+            .Where(c => string.CompareOrdinal(c.Nombre, nombre) < 0)
+            .OrderByDescending(c => c.Nombre)
+            .FirstOrDefault();
+
+        if (anterior is null)
+        {
+            return 0;
+        }
+
+        var gruposAnteriores = await _contexto.Grupos
+            .AsNoTracking()
+            .Where(g => g.CicloEscolarId == anterior.Id)
+            .Select(g => new { g.Id, g.Nombre, g.Grado, g.DirectorId })
+            .ToListAsync(cancellationToken);
+
+        var gruposNuevos = await _contexto.Grupos
+            .AsNoTracking()
+            .Where(g => g.CicloEscolarId == cicloId)
+            .Select(g => new { g.Id, g.Nombre, g.Grado })
+            .ToListAsync(cancellationToken);
+
+        // Todo o nada: si algo falla, no se crea ningún grupo ni se mueve ningún alumno.
+        await using var transaccion = await _contexto.Database.BeginTransactionAsync(cancellationToken);
+
+        // 1. Grupos de destino que faltan en el ciclo nuevo (por ejemplo 2° A, si solo se copió 1° A).
+        //    Solo se crean si el grupo de origen tiene alumnos que subir.
+        var creados = new List<Grupo>();
+
+        foreach (var origen in gruposAnteriores)
+        {
+            var grado = LeerGrado(origen.Grado);
+
+            if (grado < 1 || grado >= 6)
+            {
+                continue;
+            }
+
+            var existe = gruposNuevos.Any(g => g.Nombre == origen.Nombre && LeerGrado(g.Grado) == grado + 1);
+
+            if (existe || !await _contexto.Alumnos.AnyAsync(a => a.IdGrupo == origen.Id, cancellationToken))
+            {
+                continue;
+            }
+
+            var grupo = new Grupo
+            {
+                Nombre = origen.Nombre,
+                Grado = (grado + 1).ToString(),
+                DirectorId = origen.DirectorId,
+                CicloEscolarId = cicloId
+            };
+
+            _contexto.Grupos.Add(grupo);
+            creados.Add(grupo);
+        }
+
+        if (creados.Count > 0)
+        {
+            // Aquí MySQL les asigna su Id.
+            await _contexto.SaveChangesAsync(cancellationToken);
+        }
+
+        var destinos = gruposNuevos
+            .Select(g => new { g.Id, g.Nombre, Grado = LeerGrado(g.Grado) })
+            .Concat(creados.Select(g => new { g.Id, g.Nombre, Grado = LeerGrado(g.Grado) }))
+            .ToList();
+
+        // 2. Se cambia el grupo de cada alumno. Conserva su expediente, su tutor y su cuenta;
+        //    sus calificaciones anteriores siguen ligadas a las materias del grupo viejo.
+        var promovidos = 0;
+
+        foreach (var origen in gruposAnteriores)
+        {
+            var grado = LeerGrado(origen.Grado);
+
+            if (grado < 1 || grado >= 6)
+            {
+                continue;
+            }
+
+            var destino = destinos.FirstOrDefault(d => d.Nombre == origen.Nombre && d.Grado == grado + 1);
+
+            if (destino is null)
+            {
+                continue;
+            }
+
+            var alumnos = await _contexto.Alumnos
+                .Where(a => a.IdGrupo == origen.Id)
+                .ToListAsync(cancellationToken);
+
+            foreach (var alumno in alumnos)
+            {
+                alumno.IdGrupo = destino.Id;
+            }
+
+            promovidos += alumnos.Count;
+        }
+
+        // También guarda el cambio de estado del ciclo, que estaba pendiente.
+        await _contexto.SaveChangesAsync(cancellationToken);
+        await transaccion.CommitAsync(cancellationToken);
+
+        return promovidos;
+    }
+
+    // El grado se guarda como texto ("1", "2"...). Se toman solo los dígitos por si trae el símbolo °.
+    private static int LeerGrado(string grado)
+    {
+        var digitos = new string(grado.Where(char.IsDigit).ToArray());
+        return int.TryParse(digitos, out var numero) ? numero : 0;
+    }
+
     public Task GuardarCambiosAsync(CancellationToken cancellationToken)
     {
         return _contexto.SaveChangesAsync(cancellationToken);
